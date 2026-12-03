@@ -1,7 +1,7 @@
 Use connectors to extend Claude's capabilities | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -17,6 +17,10 @@ Safeguards
 Amazon Bedrock
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). Desktop extensions are available to all users on Claude Desktop.
+Note:
+Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to
+use Personal Finance in Claude
+.
 What are connectors?
 Connectors let Claude access your apps and services, retrieve your data, and take actions within connected services. Claude inherits each person's permissions from the connected service. If someone can't access a specific file, channel, or record in the source system, the connector can't reach it from Claude either. Custom connectors that use a shared credential reach whatever that credential can access.
 For example, you can connect Claude to Linear to create issues, to Slack to send messages, or to Google Drive to search your files. Connectors work across Claude, Claude Desktop, Claude Code, and the API (via the
@@ -65,7 +69,7 @@ When connecting to a service, you're granting Claude permission to access and po
 Connect a service on Team and Enterprise plans
 Before members of Team and Enterprise plans can use connectors, an Owner or Primary Owner needs to enable them for the organization. Enabling a connector makes it available to your team, but it doesn't automatically grant anyone access. Each person still needs to authenticate individually before they can use it.
 Note:
-With Enterprise-managed auth, you authorize a connector once for your entire organization, and your team inherits access automatically on first login. Enterprise-managed auth is available in beta for Team and Enterprise plans on Claude. Learn about
+With auto-connect, you authorize a connector once for your entire organization, and your team inherits access automatically on first login. Auto-connect is available for Team and Enterprise plans on Claude. Learn about
 authorizing MCP connectors for your entire organization
 .
 Navigate to
@@ -105,15 +109,34 @@ Allow Claude to read files in Google Drive, but prevent it from creating or edit
 Allow Claude to view Linear issues, but prevent it from creating new ones or changing status.
 To configure action restrictions:
 Navigate to
-Customize > Connectors
+Organization settings > Connectors
 .
-Select the connector to see
-Tool permissions
-.
+Select the connector, then open its
+Tools
+tab. If you don't see any tools to set, connect the service to your own account first.
 The permissions will be categorized by type (for example, read-only tools, write/delete tools).
 For each permission category or individual permission, select Always allow, Needs approval, or Blocked.
 Note:
 Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
+Note:
+On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Needs approval. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about
+connector permissions in custom roles
+.
+Turn on file transfers
+On Team and Enterprise plans, file transfers with connectors (beta) are off until an Owner or Primary Owner turns them on:
+Navigate to
+Organization settings > Connectors
+.
+Under
+File transfers
+, turn on
+File uploads to connectors
+,
+File downloads from connectors
+, or both.
+Learn more about
+managing file transfers on Team and Enterprise plans
+.
 Use connected services
 Once you connect to a service on Claude or Claude Desktop, it will be available to use the next time you log in to your account on Claude for iOS or Android.
 Once connected, services become available in your conversations:
@@ -146,8 +169,11 @@ View all your connected services in the
 Connectors
 section.
 For each service, you can disconnect it, modify connection settings, or review permissions and access levels.
+To have Claude ask before each use of a specific connector tool in chat and Cowork, see
+Have Claude always ask before using a connector tool
+.
 Custom connectors
-Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on free, Pro, Max, Team, and Enterprise plans. Free users are limited to one custom connector.
+Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector.
 In addition to directory connectors, you can add custom connectors:
 Navigate to
 Customize > Connectors
@@ -166,7 +192,7 @@ OAuth client
 Note:
 You won’t see the
 OAuth client
-setting if you selected "No sign" in under
+setting if you selected "No sign in" under
 Authentication
 .
 Under
@@ -186,8 +212,9 @@ Connected services process data on their own infrastructure, under their own ter
 When connecting to services from the directory, review what access the service is requesting during the connection process. Disconnect services you no longer need or use.
 For Team and Enterprise plans:
 Access permissions are enforced at the user level. Users need to authenticate with the third-party service when first using the connector, even after an Owner or Primary Owner enables it, unless the connector uses a shared credential.
-Connectors are only available in private projects.
-Chats with synced content can't be shared.
+If your organization turns off
+Share chats that use connectors
+, users can’t share chats that use connectors or synced content. This includes every chat in a project that has synced content.
 Troubleshoot connection issues
 If you're having trouble connecting to a service, try these steps:
 Check that you have a stable internet connection.
@@ -206,7 +233,7 @@ restricting verified-domain connectors to your Enterprise
 .
 Custom connector not connecting or timing out?
 Custom connectors (remote MCP servers) are reached from Anthropic's cloud infrastructure, not from your local machine. This is true even if you're using Cowork or Claude Desktop, which run locally on your computer. If your MCP server is behind a corporate firewall, on a private network, or not reachable over the public internet, the connection will fail.
-To resolve this, you can either allowlist Anthropic's IP ranges in your firewall to create a secure outbound-only connection from your network. For detailed guidance, see the network requirements section in
+To resolve this, you can allowlist Anthropic's IP ranges in your firewall to create a secure outbound-only connection from your network. For detailed guidance, see the network requirements section in
 Get started with custom connectors using remote MCP
 .
 Did this answer your question?
@@ -217,5 +244,5 @@ Related Articles
 Getting Started with Local MCP Servers on Claude Desktop
 Get started with custom connectors using remote MCP
 When to use desktop and web connectors
-Set up the Microsoft 365 connector
+Use enterprise search
 Use interactive connectors in Claude

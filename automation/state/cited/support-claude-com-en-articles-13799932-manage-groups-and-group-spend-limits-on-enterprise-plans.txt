@@ -1,7 +1,7 @@
 Manage groups and group spend limits on Enterprise plans | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -27,7 +27,7 @@ to manage group spend limits.
 What are groups?
 Groups let you organize members into logical collections—by team, department, or any other grouping that fits your organization. Once groups are set up, you can:
 Set spend limits for groups
-, so all members of a group share a per-user spend limit, and optionally give the group one shared monthly budget (beta).
+, so all members of a group share a per-user spend limit, and optionally give the group one shared monthly budget.
 Control member access through group memberships and custom roles
 , so their capabilities and permissions are determined entirely by the groups they belong to. For additional details, see
 Manage custom roles on Enterprise plans
@@ -65,7 +65,7 @@ Edit a group
 Click any group in the list to open its edit form. You can change the group name and display name, update custom role assignments, change visibility settings, and add or remove members.
 To change settings for several groups at once, select them with the checkboxes in the groups list, then click the "Edit settings" button that appears.
 Note:
-Groups synced from your identity provider via SCIM can't be renamed or deleted in Claude, and their members are managed in your identity provider.
+While SCIM directory sync is on, groups synced from your identity provider can't be renamed or deleted in Claude, and their members are managed in your identity provider. Once none of your organizations uses SCIM, you can edit or delete these groups in Claude, unless you use Centralized Management.
 Delete a group
 Click the menu button to the right of any group and select "Delete." Deleting a group doesn't affect the custom roles that were assigned to it and doesn't remove any members from your organization. Deleting a group also removes its access to any projects shared with it. Members lose access to those projects unless they have access another way.
 SCIM group sync
@@ -110,6 +110,9 @@ Save the group.
 This revokes existing shares only. It doesn't block future sharing, so turn off
 Share resources with this group
 as well if you want both.
+This option removes the group's access to shared projects, and the number shown counts projects only. The separate skills option removes access to shared skills and plugins. Neither option removes artifacts shared with the group. To remove a group from an artifact, the artifact's owner, or someone who can manage its access, removes the group using the "Share" button on that artifact. Turning off
+Share resources with this group
+also leaves artifacts already shared with the group in place.
 Note:
 Removing a group's access runs in the background. For groups with more than 1000 shared projects, it can take several minutes or longer.
 Control member access with custom roles
@@ -173,32 +176,34 @@ Navigate to
 Organization settings > Usage
 .
 Select the "By group/tier" tab.
-Find the group and click the menu button to the right, then "Edit limits."
+Find the group and click the menu button to the right, then "Edit limit."
 Select "No member limit" or "Member limit" and enter an amount.
 Click "Save."
 The spend limit applies to all members of the group. Members who also have an individual spend limit set are governed by their individual limit instead.
 Choose how multi-group spend limits resolve
 If a member belongs to more than one group with a spend limit, the
-Multi-group spend limit
-setting controls which limit applies.
+When members have more than one limit
+setting (previously
+Member limit from groups
+) controls which limit applies.
 Navigate to
 Organization settings > Usage
 .
 Find
-Member limit
-from groups in the
+When members have more than one limit
+in the
 Spending defaults
 section.
-Select "Higher group limit" or "Lower group limit" from the dropdown.
-Select "Lower group limit" to set a broad limit on a large group and create subgroups with tighter budgets. Select "Higher group limit" to set a conservative baseline on a large group and grant more headroom to specific teams.
+Select "Highest limit" or "Lowest limit" (previously "Higher group limit" and "Lower group limit") from the dropdown.
+Select "Lowest limit" to set a broad limit on a large group and create subgroups with tighter budgets. Select "Highest limit" to set a conservative baseline on a large group and grant more headroom to specific teams.
 How spend limits are resolved
 When determining a member's effective spend limit, the system evaluates in this order:
 Individual limit
 —if the member has an individual spend limit set, that limit applies regardless of group membership.
 Group limit
 —if the member has no individual limit, the system checks their group memberships. If the member belongs to multiple groups with spend limits, your
-Multi-group spend limit
-setting determines whether the higher or lower limit applies.
+When members have more than one limit
+setting determines whether the highest or lowest limit applies.
 No limit
 —if the member has no individual limit and belongs to no groups with spend limits, no spend limit is applied.
 For a view of how spend limits are affecting your organization, see the

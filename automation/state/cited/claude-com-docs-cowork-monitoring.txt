@@ -4,22 +4,35 @@ Fetch the complete documentation index at:
 /docs/llms.txt
 Use this file to discover all available pages before exploring further.
 Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
 Track Cowork usage and activity across your organization by exporting events through
 OpenTelemetry
 (OTel). Cowork exports events via the OTel logs/events protocol, giving you visibility into user prompts, model responses, API requests, tool usage, and errors.
 Monitoring is available for Team and Enterprise plans. OTel monitoring requires Claude desktop app version 1.1.4173 or later.
-​
+See
+Retrieve session transcripts
+in the Compliance API documentation to retrieve the transcripts of Cowork sessions on request. Requires an Enterprise plan.
 Setup
-Configure monitoring from the Cowork admin settings:
-Navigate to
-Admin settings > Cowork
+Configure monitoring from
+Organization settings > Data and privacy
+:
+Go to
+Organization settings > Data and privacy
+Under
+Monitoring
+, find the
+Cowork and Cowork in the cloud
+item
 Configure the following fields:
 Field
 Description
 Example
 OTLP endpoint
-Your OpenTelemetry collector URL
-http://collector.example.com:4318
+Your OpenTelemetry collector URL. See
+Collector requirements for cloud sessions
+.
+https://collector.example.com
 OTLP protocol
 Transport protocol
 http/json
@@ -28,12 +41,47 @@ http/protobuf
 OTLP headers
 Authentication headers for your collector
 Authorization=Bearer your-token
+Resource attributes
+OTel resource attributes attached to exported events
+deployment.environment=prod,team=platform
 Save your settings
-Start a new Cowork session — settings are loaded at session start, so existing sessions won’t pick up the new configuration
-The OTel exporter runs inside the Cowork VM, so it is subject to the session’s egress rules. If your organization restricts network egress, Cowork automatically adds your collector’s hostname to the session’s egress allowlist. You don’t need to add it at
-Admin settings > Capabilities > Network egress
+Start a new Cowork session. Cowork loads settings when a session starts, so sessions that are already running keep the old configuration.
+By default, Cowork runs the OTel exporter on the user’s device and sends events over that device’s network connection. Make sure your collector is reachable from users’ devices.
+You don’t need to add your collector to the
+Additional allowed domains
+field in
+Organization settings > Capabilities
+. If sessions run in the Cowork VM and your organization restricts network egress, Cowork adds your collector’s hostname to the session’s allowlist for you.
+Collector requirements for cloud sessions
+To receive events from Cowork sessions that run in the cloud, your collector must be reachable from the public internet, because those events come from Anthropic’s servers. For these sessions, the URL you enter in the
+OTLP endpoint
+field in
+Organization settings > Data and privacy
+must also meet these requirements, among others:
+The URL starts with
+https://
+The URL has no username or password in it
+The URL uses a hostname, not an IP address
+The hostname uses only the letters a to z, digits, hyphens, and dots
+The hostname resolves in public DNS, and only to public IP addresses
+If the URL doesn’t meet these requirements, Cowork sessions that run in the cloud send no events to it. You can still save the settings, and sessions on users’ devices can send events to that URL.
+For cloud sessions, make your collector available on port 443, the port that an
+https://
+URL uses when it names no port. If the URL names another port, such as
+:4318
+, events from cloud sessions can fail to reach your collector. If your collector listens on another port, put a load balancer or reverse proxy that listens on port 443 in front of it. Then enter the URL of that load balancer or reverse proxy in the
+OTLP endpoint
+field in
+Organization settings > Data and privacy
 .
-​
+Because your collector is reachable from the public internet, configure it to require authentication. Use a credential that can only send events, and enter it as a header in the
+OTLP headers
+field in
+Organization settings > Data and privacy
+.
+To find out whether events from cloud sessions carry content, see
+Monitor Claude Cowork activity with OpenTelemetry
+in the Help Center.
 Events
 Cowork exports the following events to your OTel collector. The collector settings in
 Setup
@@ -44,7 +92,6 @@ otlpContentCapture
 managed configuration key on each user’s device. When the key isn’t set, current versions of Claude Desktop send metadata only, and
 some older versions
 on first-party deployments send content.
-​
 Content capture
 Events can carry user prompt text, model response text, and tool inputs in addition to metadata. You set which of these the events carry with the
 otlpContentCapture
@@ -83,7 +130,6 @@ user.email
 . The key doesn’t control either one. See
 Security and privacy
 .
-​
 Event correlation
 When a user submits a prompt, Cowork may make multiple API calls and run several tools. The
 prompt.id
@@ -92,9 +138,21 @@ Attribute
 Description
 prompt.id
 UUID v4 identifier linking all events produced while processing a single user prompt
+event.sequence
+Counter for ordering events that share an
+event.timestamp
 To trace all activity triggered by a single prompt, filter your events by a specific
 prompt.id
 value.
+To order a session’s events, sort by
+event.timestamp
+and use
+event.sequence
+to order events that share a timestamp. A session can stop running between prompts, for example when a task sits idle or Claude Desktop restarts. When the session resumes, it keeps its
+session.id
+and
+event.sequence
+starts over. A later event in the session can therefore carry a lower value than an earlier one, or repeat one.
 On third-party deployments, you can additionally enable OpenTelemetry trace export with the
 otlpTracesEnabled
 setting (beta). When it is enabled, events emitted while a prompt is processed also carry
@@ -102,7 +160,6 @@ trace_id
 and
 span_id
 , linking them to the session’s trace spans for end-to-end correlation in your observability backend.
-​
 Standard attributes
 All events include these attributes:
 Attribute
@@ -127,7 +184,7 @@ terminal.type
 Terminal type (
 non-interactive
 for Cowork)
-The account attributes —
+The account attributes (
 organization.id
 ,
 user.account_uuid
@@ -135,7 +192,7 @@ user.account_uuid
 user.account_id
 , and
 user.email
-— are populated from the user’s Anthropic account, so they appear on first-party deployments only. On
+) are populated from the user’s Anthropic account, so they appear on first-party deployments only. On
 third-party deployments
 there is no Anthropic account and these attributes are absent; instead, the export carries the signed-in user’s identity as the
 enduser.id
@@ -144,7 +201,6 @@ User attribution
 . The
 process.owner
 resource attribute (the operating-system login name) is standard OpenTelemetry process metadata and is present on all deployments.
-​
 User prompt event
 Logged when a user submits a prompt.
 Event name
@@ -160,14 +216,25 @@ Description
 event.timestamp
 ISO 8601 timestamp
 event.sequence
-Monotonically increasing counter for ordering events within a session
+Counter for ordering events that share an
+event.timestamp
+, described under
+Event correlation
 prompt_length
 Length of the prompt
 prompt
 Prompt content
-​
 Model response event
 Logged when the model completes a response that includes text output. Requires Claude desktop app version 1.17377 or later.
+Claude can also write to the user by calling a message tool, for example to show a code snippet in the middle of a task. If
+model response text is captured
+, that message is logged as a separate event, with the text in
+response
+and a
+tool_use_id
+attribute. Otherwise the message has no model response event. The separate event requires Claude Desktop 18.19841.0 or later. For the names of the message tools, see
+Assistant response event
+in the Claude Code documentation.
 Event name
 :
 assistant_response
@@ -181,7 +248,10 @@ Description
 event.timestamp
 ISO 8601 timestamp
 event.sequence
-Monotonically increasing counter for ordering events within a session
+Counter for ordering events that share an
+event.timestamp
+, described under
+Event correlation
 model
 Model that produced the response
 request_id
@@ -192,12 +262,15 @@ response
 Model response text. Includes text output only; thinking content is excluded. Truncated to 60 KB. When model response capture is disabled, the value is the literal string
 <REDACTED>
 .
+tool_use_id
+Present when Claude sent the text by calling a message tool. The
+tool result event
+for that call has the same value.
 By default, model responses are captured when
 otlpContentCapture
 includes
 assistantResponses
 , and also whenever user prompts are captured.
-​
 Tool result event
 Logged when a tool completes execution.
 Event name
@@ -213,9 +286,20 @@ Description
 event.timestamp
 ISO 8601 timestamp
 event.sequence
-Monotonically increasing counter for ordering events within a session
+Counter for ordering events that share an
+event.timestamp
+, described under
+Event correlation
 tool_name
-Name of the tool
+Name of the tool. A tool from an MCP server, such as a connector, is recorded as the literal
+mcp_tool
+, unless it replaces a built-in tool such as
+Bash
+and takes that tool’s name.
+tool_use_id
+Unique identifier for this tool call. To see how the call was approved, find the
+tool decision event
+with the same value.
 success
 "true"
 or
@@ -224,24 +308,6 @@ duration_ms
 Execution time in milliseconds
 error
 Error message (if failed)
-decision_type
-Either
-"accept"
-or
-"reject"
-decision_source
-How the decision was made —
-"config"
-,
-"hook"
-,
-"user_permanent"
-,
-"user_temporary"
-,
-"user_abort"
-, or
-"user_reject"
 tool_result_size_bytes
 Size of the tool result in bytes
 mcp_server_scope
@@ -251,10 +317,13 @@ JSON string containing tool-specific parameters, including
 mcp_server_name
 and
 mcp_tool_name
-for MCP tools
+for MCP tools. When
+content capture
+doesn’t include
+toolDetails
+, this attribute, including those two names, can be absent.
 tool_input
 JSON-serialized tool arguments. Individual strings over 512 characters are truncated; entire string limited to ~4K characters. Applies to all tools including MCP tools.
-​
 API request event
 Logged for each API request to Claude.
 Event name
@@ -270,7 +339,10 @@ Description
 event.timestamp
 ISO 8601 timestamp
 event.sequence
-Monotonically increasing counter for ordering events within a session
+Counter for ordering events that share an
+event.timestamp
+, described under
+Event correlation
 model
 Model used (e.g.,
 claude-sonnet-5
@@ -287,11 +359,33 @@ cache_read_tokens
 Number of tokens read from cache
 cache_creation_tokens
 Number of tokens used for cache creation
+cache_creation_5m_tokens
+Portion of
+cache_creation_tokens
+written with a 5-minute cache lifetime
+cache_creation_1h_tokens
+Portion of
+cache_creation_tokens
+written with a 1-hour cache lifetime
 speed
 "fast"
 or
 "normal"
-​
+Claude Desktop 3.1623.0 and later send
+cache_creation_5m_tokens
+and
+cache_creation_1h_tokens
+. Both are
+0
+when the API response doesn’t report the split, even when
+cache_creation_tokens
+is above zero. If your deployment uses an
+LLM gateway
+, confirm that the gateway returns the
+cache_creation
+object in each response’s
+usage
+.
 API error event
 Logged when an API request to Claude fails.
 Event name
@@ -307,7 +401,10 @@ Description
 event.timestamp
 ISO 8601 timestamp
 event.sequence
-Monotonically increasing counter for ordering events within a session
+Counter for ordering events that share an
+event.timestamp
+, described under
+Event correlation
 model
 Model used
 error
@@ -324,7 +421,6 @@ speed
 "fast"
 or
 "normal"
-​
 Tool decision event
 Logged when a tool permission decision is made.
 Event name
@@ -340,16 +436,34 @@ Description
 event.timestamp
 ISO 8601 timestamp
 event.sequence
-Monotonically increasing counter for ordering events within a session
+Counter for ordering events that share an
+event.timestamp
+, described under
+Event correlation
 tool_name
-Name of the tool
+Name of the tool. A tool from an MCP server, such as a connector, is recorded as the literal
+mcp_tool
+, unless it replaces a built-in tool such as
+Bash
+and takes that tool’s name.
+tool_use_id
+Unique identifier for this tool call. A
+tool result event
+for the same call has the same value.
+tool_source
+"builtin"
+for a built-in tool, or
+"mcp"
+or
+"sdk_host_builtin_mcp"
+for a tool from an MCP server
 decision
 Either
 "accept"
 or
 "reject"
 source
-Decision source —
+Decision source. One of
 "config"
 ,
 "hook"
@@ -361,13 +475,89 @@ Decision source —
 "user_abort"
 , or
 "user_reject"
-​
+permission_mode
+Permission mode
+active when the call’s permission check began, such as
+"default"
+for
+Manually approve
+,
+"auto"
+for
+Automatically approve
+, or
+"bypassPermissions"
+for
+Skip all approvals
+classifier_verdict
+The
+Auto mode
+classifier’s verdict on the call, or why Cowork denies the call when the classifier gives no verdict
+classifier_category
+Built-in rule that the classifier names when it blocks the call, such as
+"data_exfiltration"
+. Sent when
+content capture
+includes
+toolDetails
+.
+request_id
+API request identifier of the model response that contained this tool call. Absent when that response has no request ID, or when no model response contained the call.
+tool_parameters
+JSON string containing tool-specific parameters, including
+mcp_server_name
+and
+mcp_tool_name
+for MCP tools. When
+content capture
+doesn’t include
+toolDetails
+, this attribute, including those two names, can be absent.
+Cowork shows Auto mode as
+Automatically approve
+. An event has
+classifier_verdict
+when the Auto mode classifier decides the call, or when Cowork denies the call because the classifier gives no verdict. An event with
+classifier_verdict
+reports
+source
+as
+"config"
+. The attribute takes one of these values:
+"allow"
+: the classifier approves the call
+"block"
+: the classifier blocks the call. A check that fails partway through can also end as
+"block"
+.
+"no_verdict"
+: the classifier’s check runs but gives no usable verdict, so Cowork denies the call
+"unavailable"
+: the check can’t run or can’t finish, for example because the request to the classifier fails, so Cowork denies the call
+For what each
+source
+and
+classifier_verdict
+value covers, and for the Auto mode calls that have no
+classifier_verdict
+, see
+Tool decision event
+in the Claude Code documentation. Cowork tasks follow what that section says for Agent SDK sessions.
+Claude Desktop 3.1623.0 and later send
+permission_mode
+,
+classifier_verdict
+, and
+classifier_category
+. Claude Desktop 4.16336.0 and later send
+request_id
+.
 Event analysis
 The exported events support a range of analyses:
 Tool usage patterns
-— Analyze tool result events to identify most frequently used tools, success rates, average execution times, and error patterns.
+: Analyze tool result events to identify most frequently used tools, success rates, average execution times, and error patterns.
 Cost monitoring
-— Track
+: Track
 cost_usd
 from API request events to understand usage trends across users and teams. Group by
 user.account_uuid
@@ -375,9 +565,8 @@ or
 organization.id
 for per-user or per-team breakdowns.
 Performance monitoring
-— Track API request durations and tool execution times to identify performance bottlenecks.
+: Track API request durations and tool execution times to identify performance bottlenecks.
 Cost values from events are approximations. For official billing data, refer to your billing dashboard.
-​
 Backend considerations
 Your choice of logs backend determines the types of analyses you can perform:
 Log aggregation systems
@@ -386,7 +575,6 @@ Columnar stores
 (e.g., ClickHouse): Structured event analysis and complex queries
 Observability platforms
 (e.g., Honeycomb, Datadog): Advanced querying, visualization, and alerting
-​
 Service information
 All events are exported with the following resource attributes:
 Attribute
@@ -413,7 +601,6 @@ User attribution
 .
 process.owner
 Operating-system login name
-​
 Security and privacy
 Events are only exported when an admin configures the OTLP endpoint
 The
@@ -434,6 +621,10 @@ tool_parameters
 error
 on the
 tool result event
+, and the classifier’s rule name in
+classifier_category
+on the
+tool decision event
 On Claude Desktop version 1.17377 or later, events that carry user prompt text also carry model response text by default, even when the key doesn’t list
 assistantResponses
 When
@@ -457,8 +648,5 @@ enduser.id
 resource attribute, controlled by the
 endUserAttribution
 setting
-Was this page helpful?
-Yes
-No
-Assistant
-Responses are generated using AI and may contain mistakes.
+{"docsConfig":{"theme":"mint","$schema":"https://mintlify.com/docs.json","name":"Claude.ai Documentation","colors":{"primary":"#0E0E0E","light":"#D4A27F","dark":"#0E0E0E"},"logo":{"light":"https://mintcdn.com/claude-ai/1fyDNLAICe3KG6rB/logo/light.svg?fit=max\u0026auto=format\u0026n=1fyDNLAICe3KG6rB\u0026q=85\u0026s=e870c19cb781d8a7c7b7d19de53b0a10","dark":"https://mintcdn.com/claude-ai/1fyDNLAICe3KG6rB/logo/dark.svg?fit=max\u0026auto=format\u0026n=1fyDNLAICe3KG6rB\u0026q=85\u0026s=80cc0b06d8fd9aeefec8acb226de6866"},"favicon":"https://mintcdn.com/claude-ai/N9YeVEPVxANlc2We/favicon.ico?fit=max\u0026auto=format\u0026n=N9YeVEPVxANlc2We\u0026q=85\u0026s=a22e48fa0189917f9be516d4a555898c","background":{"color":{"light":"#FDFDF7","dark":"#09090B"}},"navbar":{"links":[{"href":"https://support.anthropic.com","label":"Support"}],"primary":{"type":"button","label":"Go to Claude","href":"https://claude.ai"}},"footer":{"socials":{"x":"https://x.com/AnthropicAI","linkedin":"https://www.linkedin.com/company/anthropicresearch"},"links":[{"header":"Company","items":[{"label":"Anthropic","href":"https://www.anthropic.com/company"},{"label":"Careers","href":"https://www.anthropic.com/careers"},{"label":"Economic Futures","href":"https://www.anthropic.com/economic-futures"},{"label":"Research","href":"https://www.anthropic.com/research"},{"label":"News","href":"https://www.anthropic.com/news"},{"label":"Trust center","href":"https://trust.anthropic.com/"},{"label":"Transparency","href":"https://www.anthropic.com/transparency"}]},{"header":"Help and security","items":[{"label":"Availability","href":"https://www.anthropic.com/supported-countries"},{"label":"Status","href":"https://status.anthropic.com/"},{"label":"Support center","href":"https://support.claude.com/"}]},{"header":"Learn","items":[{"label":"Courses","href":"https://academy.claude.com/"},{"label":"MCP connectors","href":"https://claude.com/partners/mcp"},{"label":"Customer stories","href":"https://www.claude.com/customers"},{"label":"Engineering blog","href":"https://www.anthropic.com/engineering"},{"label":"Events","href":"https://www.anthropic.com/events"},{"label":"Powered by Claude","href":"https://claude.com/partners/powered-by-claude"},{"label":"Service partners","href":"https://claude.com/partners/services"},{"label":"Startups program","href":"https://claude.com/programs/startups"}]},{"header":"Terms and policies","items":[{"label":"Privacy policy","href":"https://www.anthropic.com/legal/privacy"},{"label":"Disclosure policy","href":"https://www.anthropic.com/responsible-disclosure-policy"},{"label":"Usage policy","href":"https://www.anthropic.com/legal/aup"},{"label":"Commercial terms","href":"https://www.anthropic.com/legal/commercial-terms"},{"label":"Consumer terms","href":"https://www.anthropic.com/legal/consumer-terms"}]}]},"seo":{"metatags":{"canonical":"https://claude.com/docs"}},"fonts":{"family":"Anthropic Sans"},"integrations":{"telemetry":{"enabled":false}},"contextual":{"options":["claude","copy","view"],"display":"header"},"styling":{"latex":false},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"claude-ai","hasAudioNarration":false,"actualSubdomain":"claude-ai","customDomains":["claude.com"],"gitSource":{"type":"github","owner":"anthropics","repo":"claude-ai-docs","deployBranch":"main","contentDirectory":"","isPrivate":true,"mountPath":"","label":"","_id":"6b10cd2c9ffae5051c409c26"},"feedback":{"thumbs":true},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"REMOVE_BRANDING":{"status":"ENABLED"},"CONTEXTUAL_FEEDBACK":{"status":"ENABLED"},"CODE_SNIPPET_FEEDBACK":{"status":"ENABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b10e405b87587c32d7d02a3","clientVersion":"0.0.4428","searchFilterCounts":[{"language":"default","tag":"Claude Tag","count":78},{"language":"default","tag":"For administrators","count":65},{"language":"default","tag":"Claude on third-party platforms","count":47},{"language":"default","tag":"Claude for Government","count":47},{"language":"default","tag":"Build for Claude","count":37},{"language":"default","tag":"Set up Claude Tag","count":33},{"language":"default","tag":"Claude Science desktop app","count":31},{"language":"default","tag":"Customize Claude","count":24},{"language":"default","tag":"Connection guides","count":19},{"language":"default","tag":"Connectors","count":19}]},"assistantConfig":{"enableAskAiButton":false,"enableStarterQuestions":false,"enableAskAiSearchBar":true},"basePath":"/docs","hasChatPermissions":true,"hasWebMcpPermissions":true,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"rbac-expansion","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"control","enabled":true,"payload":{"type":"string","value":"control"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"starterQuestions":[],"googleFontsInlined":false},"customCss":[{"filePath":"style.css","href":"/docs/_mintlify/custom/claude-ai/46cea86db79edd29/style.css"}]}
+{"page":{"pagePath":"cowork/monitoring","slug":"/cowork/monitoring","pageMetadata":{"title":"Monitoring","description":"Track Cowork usage and activity across your organization with OpenTelemetry","href":"/cowork/monitoring"},"description":{"compiledSource":"\"use strict\";\nconst {jsx: _jsx} = arguments[0];\nconst {useMDXComponents: _provideComponents} = arguments[0];\nfunction _createMdxContent(props) {\n const _components = {\n p: \"p\",\n ..._provideComponents(),\n ...props.components\n };\n return _jsx(_components.p, {\n children: \"Track Cowork usage and activity across your organization with OpenTelemetry\"\n });\n}\nfunction MDXContent(props = {}) {\n const {wrapper: MDXLayout} = {\n ..._provideComponents(),\n ...props.components\n };\n return MDXLayout ? _jsx(MDXLayout, {\n ...props,\n children: _jsx(_createMdxContent, {\n ...props\n })\n }) : _createMdxContent(props);\n}\nreturn {\n default: MDXContent\n};\n","frontmatter":{},"scope":{}},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{Fragment:_Fragment,jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,code:`code`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,..._provideComponents(),...props.components},{Heading,Note,Table,Warning}=_components;if(!Heading)_missingMdxReference(`Heading`,true);if(!Note)_missingMdxReference(`Note`,true);if(!Table)_missingMdxReference(`Table`,true);if(!Warning)_missingMdxReference(`Warning`,true);return _jsxs(_Fragment,{children:[_jsxs(_components.p,{children:[`Track Cowork usage and activity across your organization by exporting events through `,_jsx(_components.a,{href:`https://opentelemetry.io/`,children:`OpenTelemetry`}),` (OTel). Cowork exports events via the OTel logs/events protocol, giving you visibility into user prompts, model responses, API requests, tool usage, and errors.`]}),`\n`,_jsx(Note,{children:_jsx(_components.p,{children:`Monitoring is available for Team and Enterprise plans. OTel monitoring requires Claude desktop app version 1.1.4173 or later.`})}),`\n`,_jsxs(_components.p,{children:[`See `,_jsx(_components.a,{href:`https://platform.claude.com/docs/en/manage-claude/compliance-sessions`,children:`Retrieve session transcripts`}),` in the Compliance API documentation to retrieve the transcripts of Cowork sessions on request. Requires an Enterprise plan.`]}),`\n`,_jsx(Heading,{level:`2`,id:`setup`,children:`Setup`}),`\n`,_jsxs(_components.p,{children:[`Configure monitoring from `,_jsx(_components.strong,{children:`Organization settings > Data and privacy`}),`:`]}),`\n`,_jsxs(_components.ol,{children:[`\n`,_jsxs(_components.li,{children:[`\n`,_jsxs(_components.p,{children:[`Go to `,_jsx(_components.strong,{children:`Organization settings > Data and privacy`})]}),`\n`]}),`\n`,_jsxs(_components.li,{children:[`\n`,_jsxs(_components.p,{children:[`Under `,_jsx(_components.strong,{children:`Monitoring`}),`, find the `,_jsx(_components.strong,{children:`Cowork and Cowork in the cloud`}),` item`]}),`\n`]}),`\n`,_jsxs(_components.li,{children:[`\n`,_jsx(_components.p,{children:`Configure the following fields:`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Field`}),_jsx(_components.th,{children:`Description`}),_jsx(_components.th,{children:`Example`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.strong,{children:`OTLP endpoint`})}),_jsxs(_components.td,{children:[`Your OpenTelemetry collector URL. See `,_jsx(_components.a,{href:`#collector-requirements-for-cloud-sessions`,children:`Collector requirements for cloud sessions`}),`.`]}),_jsx(_components.td,{children:_jsx(_components.code,{children:`https://collector.example.com`})})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.strong,{children:`OTLP protocol`})}),_jsx(_components.td,{children:`Transport protocol`}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`http/json`}),` or `,_jsx(_components.code,{children:`http/protobuf`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.strong,{children:`OTLP headers`})}),_jsx(_components.td,{children:`Authentication headers for your collector`}),_jsx(_components.td,{children:_jsx(_components.code,{children:`Authorization=Bearer your-token`})})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.strong,{children:`Resource attributes`})}),_jsx(_components.td,{children:`OTel resource attributes attached to exported events`}),_jsx(_components.td,{children:_jsx(_components.code,{children:`deployment.environment=prod,team=platform`})})]})]})]}),`\n`]}),`\n`,_jsxs(_components.li,{children:[`\n`,_jsx(_components.p,{children:`Save your settings`}),`\n`]}),`\n`,_jsxs(_components.li,{children:[`\n`,_jsx(_components.p,{children:`Start a new Cowork session. Cowork loads settings when a session starts, so sessions that are already running keep the old configuration.`}),`\n`]}),`\n`]}),`\n`,_jsxs(Note,{children:[_jsx(_components.p,{children:`By default, Cowork runs the OTel exporter on the user’s device and sends events over that device’s network connection. Make sure your collector is reachable from users’ devices.`}),_jsxs(_components.p,{children:[`You don’t need to add your collector to the `,_jsx(_components.strong,{children:`Additional allowed domains`}),` field in `,_jsx(_components.strong,{children:`Organization settings > Capabilities`}),`. If sessions run in the Cowork VM and your organization restricts network egress, Cowork adds your collector’s hostname to the session’s allowlist for you.`]})]}),`\n`,_jsx(Heading,{level:`3`,id:`collector-requirements-for-cloud-sessions`,children:`Collector requirements for cloud sessions`}),`\n`,_jsxs(_components.p,{children:[`To receive events from Cowork sessions that run in the cloud, your collector must be reachable from the public internet, because those events come from Anthropic’s servers. For these sessions, the URL you enter in the `,_jsx(_components.strong,{children:`OTLP endpoint`}),` field in `,_jsx(_components.strong,{children:`Organization settings > Data and privacy`}),` must also meet these requirements, among others:`]}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[`The URL starts with `,_jsx(_components.code,{children:`https://`})]}),`\n`,_jsx(_components.li,{children:`The URL has no username or password in it`}),`\n`,_jsx(_components.li,{children:`The URL uses a hostname, not an IP address`}),`\n`,_jsx(_components.li,{children:`The hostname uses only the letters a to z, digits, hyphens, and dots`}),`\n`,_jsx(_components.li,{children:`The hostname resolves in public DNS, and only to public IP addresses`}),`\n`]}),`\n`,_jsx(_components.p,{children:`If the URL doesn’t meet these requirements, Cowork sessions that run in the cloud send no events to it. You can still save the settings, and sessions on users’ devices can send events to that URL.`}),`\n`,_jsxs(_components.p,{children:[`For cloud sessions, make your collector available on port 443, the port that an `,_jsx(_components.code,{children:`https://`}),` URL uses when it names no port. If the URL names another port, such as `,_jsx(_components.code,{children:`:4318`}),`, events from cloud sessions can fail to reach your collector. If your collector listens on another port, put a load balancer or reverse proxy that listens on port 443 in front of it. Then enter the URL of that load balancer or reverse proxy in the `,_jsx(_components.strong,{children:`OTLP endpoint`}),` field in `,_jsx(_components.strong,{children:`Organization settings > Data and privacy`}),`.`]}),`\n`,_jsx(Warning,{children:_jsxs(_components.p,{children:[`Because your collector is reachable from the public internet, configure it to require authentication. Use a credential that can only send events, and enter it as a header in the `,_jsx(_components.strong,{children:`OTLP headers`}),` field in `,_jsx(_components.strong,{children:`Organization settings > Data and privacy`}),`.`]})}),`\n`,_jsxs(_components.p,{children:[`To find out whether events from cloud sessions carry content, see `,_jsx(_components.a,{href:`https://support.claude.com/en/articles/14477985`,children:`Monitor Claude Cowork activity with OpenTelemetry`}),` in the Help Center.`]}),`\n`,_jsx(Heading,{level:`2`,id:`events`,children:`Events`}),`\n`,_jsxs(_components.p,{children:[`Cowork exports the following events to your OTel collector. The collector settings in `,_jsx(_components.a,{href:`#setup`,children:`Setup`}),` apply to every Cowork session that runs on a user’s computer in Claude Desktop, including Cowork tasks that `,_jsx(_components.a,{href:`/cowork/guide/dispatch`,children:`Dispatch`}),` starts. They don’t apply to Code tab sessions, including Code sessions that Dispatch starts. Whether events include user prompt text, model response text, and tool inputs depends on the `,_jsx(_components.a,{href:`/third-party/claude-desktop/configuration#otlpcontentcapture`,children:_jsx(_components.code,{children:`otlpContentCapture`})}),` managed configuration key on each user’s device. When the key isn’t set, current versions of Claude Desktop send metadata only, and `,_jsx(_components.a,{href:`#content-capture`,children:`some older versions`}),` on first-party deployments send content.`]}),`\n`,_jsx(Heading,{level:`3`,id:`content-capture`,children:`Content capture`}),`\n`,_jsxs(_components.p,{children:[`Events can carry user prompt text, model response text, and tool inputs in addition to metadata. You set which of these the events carry with the `,_jsx(_components.code,{children:`otlpContentCapture`}),` managed configuration key on each user’s device.`]}),`\n`,_jsxs(_components.p,{children:[`To set the key, deploy it with your device management tool to the `,_jsx(_components.a,{href:`/third-party/claude-desktop/configuration-format#how-keys-are-read`,children:`managed configuration location for each operating system`}),`. To export metadata only, set `,_jsx(_components.code,{children:`otlpContentCapture`}),` to an empty list, written as the two characters `,_jsx(_components.code,{children:`[]`}),`. Claude Desktop reads an empty string as if the key weren’t set. The key takes effect when Claude Desktop restarts.`]}),`\n`,_jsx(_components.p,{children:`The table shows what events carry on current versions of Claude Desktop, for a Cowork session that runs on the user’s computer.`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsxs(_components.th,{children:[_jsx(_components.code,{children:`otlpContentCapture`}),` on the device`]}),_jsx(_components.th,{children:`Content that events carry`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Not set`}),_jsx(_components.td,{children:`No content. Events carry metadata only`})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[`Set to a list of `,_jsx(_components.a,{href:`/third-party/claude-desktop/telemetry#content-capture`,children:`categories`})]}),_jsxs(_components.td,{children:[`By default, the content in the listed categories, and model response text when `,_jsx(_components.code,{children:`userPrompts`}),` is listed`]})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[`Set to an empty list, `,_jsx(_components.code,{children:`[]`})]}),_jsx(_components.td,{children:`No content. Events carry metadata only`})]})]})]}),`\n`,_jsxs(_components.p,{children:[`On first-party deployments, some older versions of Claude Desktop send user prompt text, model response text, and the `,_jsxs(_components.a,{href:`#security-and-privacy`,children:[_jsx(_components.code,{children:`toolDetails`}),` content`]}),` when the key isn’t set. To make sure a device sends metadata only, set the key to `,_jsx(_components.code,{children:`[]`}),`, which works on every version that supports the key.`]}),`\n`,_jsxs(_components.p,{children:[`Metadata includes `,_jsx(_components.code,{children:`workspace.host_paths`}),` and, on first-party deployments, `,_jsx(_components.code,{children:`user.email`}),`. The key doesn’t control either one. See `,_jsx(_components.a,{href:`#security-and-privacy`,children:`Security and privacy`}),`.`]}),`\n`,_jsx(Heading,{level:`3`,id:`event-correlation`,children:`Event correlation`}),`\n`,_jsxs(_components.p,{children:[`When a user submits a prompt, Cowork may make multiple API calls and run several tools. The `,_jsx(_components.code,{children:`prompt.id`}),` attribute links all events back to the single prompt that triggered them.`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`prompt.id`})}),_jsx(_components.td,{children:`UUID v4 identifier linking all events produced while processing a single user prompt`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`})]})]})]})]}),`\n`,_jsxs(_components.p,{children:[`To trace all activity triggered by a single prompt, filter your events by a specific `,_jsx(_components.code,{children:`prompt.id`}),` value.`]}),`\n`,_jsxs(_components.p,{children:[`To order a session’s events, sort by `,_jsx(_components.code,{children:`event.timestamp`}),` and use `,_jsx(_components.code,{children:`event.sequence`}),` to order events that share a timestamp. A session can stop running between prompts, for example when a task sits idle or Claude Desktop restarts. When the session resumes, it keeps its `,_jsx(_components.a,{href:`#standard-attributes`,children:_jsx(_components.code,{children:`session.id`})}),` and `,_jsx(_components.code,{children:`event.sequence`}),` starts over. A later event in the session can therefore carry a lower value than an earlier one, or repeat one.`]}),`\n`,_jsxs(_components.p,{children:[`On third-party deployments, you can additionally enable OpenTelemetry trace export with the `,_jsx(_components.a,{href:`/third-party/claude-desktop/telemetry#traces-beta`,children:_jsx(_components.code,{children:`otlpTracesEnabled`})}),` setting (beta). When it is enabled, events emitted while a prompt is processed also carry `,_jsx(_components.code,{children:`trace_id`}),` and `,_jsx(_components.code,{children:`span_id`}),`, linking them to the session’s trace spans for end-to-end correlation in your observability backend.`]}),`\n`,_jsx(Heading,{level:`3`,id:`standard-attributes`,children:`Standard attributes`}),`\n`,_jsx(_components.p,{children:`All events include these attributes:`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`session.id`})}),_jsx(_components.td,{children:`Unique session identifier`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`organization.id`})}),_jsx(_components.td,{children:`Organization UUID`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`user.account_uuid`})}),_jsx(_components.td,{children:`User’s account UUID`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`user.account_id`})}),_jsxs(_components.td,{children:[`Account ID in tagged format matching Anthropic admin APIs (for example, `,_jsx(_components.code,{children:`user_01BWBeN28...`}),`)`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`user.id`})}),_jsx(_components.td,{children:`Anonymous device/installation identifier`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`user.email`})}),_jsx(_components.td,{children:`User email`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`workspace.host_paths`})}),_jsx(_components.td,{children:`Paths of the folders the user connected to the task (string array)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`terminal.type`})}),_jsxs(_components.td,{children:[`Terminal type (`,_jsx(_components.code,{children:`non-interactive`}),` for Cowork)`]})]})]})]}),`\n`,_jsx(Note,{children:_jsxs(_components.p,{children:[`The account attributes (`,_jsx(_components.code,{children:`organization.id`}),`, `,_jsx(_components.code,{children:`user.account_uuid`}),`, `,_jsx(_components.code,{children:`user.account_id`}),`, and `,_jsx(_components.code,{children:`user.email`}),`) are populated from the user’s Anthropic account, so they appear on first-party deployments only. On `,_jsx(_components.a,{href:`/third-party/claude-desktop/overview`,children:`third-party deployments`}),` there is no Anthropic account and these attributes are absent; instead, the export carries the signed-in user’s identity as the `,_jsx(_components.code,{children:`enduser.id`}),` resource attribute, described under `,_jsx(_components.a,{href:`/third-party/claude-desktop/telemetry#user-attribution`,children:`User attribution`}),`. The `,_jsx(_components.code,{children:`process.owner`}),` resource attribute (the operating-system login name) is standard OpenTelemetry process metadata and is present on all deployments.`]})}),`\n`,_jsx(Heading,{level:`3`,id:`user-prompt-event`,children:`User prompt event`}),`\n`,_jsx(_components.p,{children:`Logged when a user submits a prompt.`}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Event name`}),`: `,_jsx(_components.code,{children:`user_prompt`})]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Attributes`}),`:`]}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.a,{href:`#standard-attributes`,children:`standard attributes`}),`, plus:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.timestamp`})}),_jsx(_components.td,{children:`ISO 8601 timestamp`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`}),`, described under `,_jsx(_components.a,{href:`#event-correlation`,children:`Event correlation`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`prompt_length`})}),_jsx(_components.td,{children:`Length of the prompt`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`prompt`})}),_jsx(_components.td,{children:`Prompt content`})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`model-response-event`,children:`Model response event`}),`\n`,_jsx(_components.p,{children:`Logged when the model completes a response that includes text output. Requires Claude desktop app version 1.17377 or later.`}),`\n`,_jsxs(_components.p,{children:[`Claude can also write to the user by calling a message tool, for example to show a code snippet in the middle of a task. If `,_jsx(_components.a,{href:`#content-capture`,children:`model response text is captured`}),`, that message is logged as a separate event, with the text in `,_jsx(_components.code,{children:`response`}),` and a `,_jsx(_components.code,{children:`tool_use_id`}),` attribute. Otherwise the message has no model response event. The separate event requires Claude Desktop 18.19841.0 or later. For the names of the message tools, see `,_jsx(_components.a,{href:`https://code.claude.com/docs/en/monitoring-usage#assistant-response-event`,children:`Assistant response event`}),` in the Claude Code documentation.`]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Event name`}),`: `,_jsx(_components.code,{children:`assistant_response`})]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Attributes`}),`:`]}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.a,{href:`#standard-attributes`,children:`standard attributes`}),`, plus:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.timestamp`})}),_jsx(_components.td,{children:`ISO 8601 timestamp`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`}),`, described under `,_jsx(_components.a,{href:`#event-correlation`,children:`Event correlation`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`model`})}),_jsx(_components.td,{children:`Model that produced the response`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`request_id`})}),_jsx(_components.td,{children:`API request identifier`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`response_length`})}),_jsx(_components.td,{children:`Length of the response`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`response`})}),_jsxs(_components.td,{children:[`Model response text. Includes text output only; thinking content is excluded. Truncated to 60 KB. When model response capture is disabled, the value is the literal string `,_jsx(_components.code,{children:`\u003cREDACTED>`}),`.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_use_id`})}),_jsxs(_components.td,{children:[`Present when Claude sent the text by calling a message tool. The `,_jsx(_components.a,{href:`#tool-result-event`,children:`tool result event`}),` for that call has the same value.`]})]})]})]}),`\n`,_jsxs(_components.p,{children:[`By default, model responses are captured when `,_jsx(_components.a,{href:`/third-party/claude-desktop/telemetry#content-capture`,children:_jsx(_components.code,{children:`otlpContentCapture`})}),` includes `,_jsx(_components.code,{children:`assistantResponses`}),`, and also whenever user prompts are captured.`]}),`\n`,_jsx(Heading,{level:`3`,id:`tool-result-event`,children:`Tool result event`}),`\n`,_jsx(_components.p,{children:`Logged when a tool completes execution.`}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Event name`}),`: `,_jsx(_components.code,{children:`tool_result`})]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Attributes`}),`:`]}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.a,{href:`#standard-attributes`,children:`standard attributes`}),`, plus:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.timestamp`})}),_jsx(_components.td,{children:`ISO 8601 timestamp`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`}),`, described under `,_jsx(_components.a,{href:`#event-correlation`,children:`Event correlation`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_name`})}),_jsxs(_components.td,{children:[`Name of the tool. A tool from an MCP server, such as a connector, is recorded as the literal `,_jsx(_components.code,{children:`mcp_tool`}),`, unless it replaces a built-in tool such as `,_jsx(_components.code,{children:`Bash`}),` and takes that tool’s name.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_use_id`})}),_jsxs(_components.td,{children:[`Unique identifier for this tool call. To see how the call was approved, find the `,_jsx(_components.a,{href:`#tool-decision-event`,children:`tool decision event`}),` with the same value.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`success`})}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`\"true\"`}),` or `,_jsx(_components.code,{children:`\"false\"`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`duration_ms`})}),_jsx(_components.td,{children:`Execution time in milliseconds`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`error`})}),_jsx(_components.td,{children:`Error message (if failed)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_result_size_bytes`})}),_jsx(_components.td,{children:`Size of the tool result in bytes`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`mcp_server_scope`})}),_jsx(_components.td,{children:`MCP server scope identifier (for MCP tools)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_parameters`})}),_jsxs(_components.td,{children:[`JSON string containing tool-specific parameters, including `,_jsx(_components.code,{children:`mcp_server_name`}),` and `,_jsx(_components.code,{children:`mcp_tool_name`}),` for MCP tools. When `,_jsx(_components.a,{href:`#content-capture`,children:`content capture`}),` doesn’t include `,_jsx(_components.code,{children:`toolDetails`}),`, this attribute, including those two names, can be absent.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_input`})}),_jsx(_components.td,{children:`JSON-serialized tool arguments. Individual strings over 512 characters are truncated; entire string limited to ~4K characters. Applies to all tools including MCP tools.`})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`api-request-event`,children:`API request event`}),`\n`,_jsx(_components.p,{children:`Logged for each API request to Claude.`}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Event name`}),`: `,_jsx(_components.code,{children:`api_request`})]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Attributes`}),`:`]}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.a,{href:`#standard-attributes`,children:`standard attributes`}),`, plus:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.timestamp`})}),_jsx(_components.td,{children:`ISO 8601 timestamp`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`}),`, described under `,_jsx(_components.a,{href:`#event-correlation`,children:`Event correlation`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`model`})}),_jsxs(_components.td,{children:[`Model used (e.g., `,_jsx(_components.code,{children:`claude-sonnet-5`}),`)`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`cost_usd`})}),_jsx(_components.td,{children:`Estimated cost in USD`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`duration_ms`})}),_jsx(_components.td,{children:`Request duration in milliseconds`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`input_tokens`})}),_jsx(_components.td,{children:`Number of input tokens`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`output_tokens`})}),_jsx(_components.td,{children:`Number of output tokens`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`cache_read_tokens`})}),_jsx(_components.td,{children:`Number of tokens read from cache`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`cache_creation_tokens`})}),_jsx(_components.td,{children:`Number of tokens used for cache creation`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`cache_creation_5m_tokens`})}),_jsxs(_components.td,{children:[`Portion of `,_jsx(_components.code,{children:`cache_creation_tokens`}),` written with a 5-minute cache lifetime`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`cache_creation_1h_tokens`})}),_jsxs(_components.td,{children:[`Portion of `,_jsx(_components.code,{children:`cache_creation_tokens`}),` written with a 1-hour cache lifetime`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`speed`})}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`\"fast\"`}),` or `,_jsx(_components.code,{children:`\"normal\"`})]})]})]})]}),`\n`,_jsxs(_components.p,{children:[`Claude Desktop 3.1623.0 and later send `,_jsx(_components.code,{children:`cache_creation_5m_tokens`}),` and `,_jsx(_components.code,{children:`cache_creation_1h_tokens`}),`. Both are `,_jsx(_components.code,{children:`0`}),` when the API response doesn’t report the split, even when `,_jsx(_components.code,{children:`cache_creation_tokens`}),` is above zero. If your deployment uses an `,_jsx(_components.a,{href:`/third-party/claude-desktop/gateway`,children:`LLM gateway`}),`, confirm that the gateway returns the `,_jsx(_components.code,{children:`cache_creation`}),` object in each response’s `,_jsx(_components.code,{children:`usage`}),`.`]}),`\n`,_jsx(Heading,{level:`3`,id:`api-error-event`,children:`API error event`}),`\n`,_jsx(_components.p,{children:`Logged when an API request to Claude fails.`}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Event name`}),`: `,_jsx(_components.code,{children:`api_error`})]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Attributes`}),`:`]}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.a,{href:`#standard-attributes`,children:`standard attributes`}),`, plus:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.timestamp`})}),_jsx(_components.td,{children:`ISO 8601 timestamp`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`}),`, described under `,_jsx(_components.a,{href:`#event-correlation`,children:`Event correlation`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`model`})}),_jsx(_components.td,{children:`Model used`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`error`})}),_jsx(_components.td,{children:`Error message`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`status_code`})}),_jsxs(_components.td,{children:[`HTTP status code as a string, or `,_jsx(_components.code,{children:`\"undefined\"`}),` for non-HTTP errors`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`duration_ms`})}),_jsx(_components.td,{children:`Request duration in milliseconds`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`attempt`})}),_jsx(_components.td,{children:`Attempt number (for retried requests)`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`speed`})}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`\"fast\"`}),` or `,_jsx(_components.code,{children:`\"normal\"`})]})]})]})]}),`\n`,_jsx(Heading,{level:`3`,id:`tool-decision-event`,children:`Tool decision event`}),`\n`,_jsx(_components.p,{children:`Logged when a tool permission decision is made.`}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Event name`}),`: `,_jsx(_components.code,{children:`tool_decision`})]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Attributes`}),`:`]}),`\n`,_jsxs(_components.p,{children:[`All `,_jsx(_components.a,{href:`#standard-attributes`,children:`standard attributes`}),`, plus:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.timestamp`})}),_jsx(_components.td,{children:`ISO 8601 timestamp`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`event.sequence`})}),_jsxs(_components.td,{children:[`Counter for ordering events that share an `,_jsx(_components.code,{children:`event.timestamp`}),`, described under `,_jsx(_components.a,{href:`#event-correlation`,children:`Event correlation`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_name`})}),_jsxs(_components.td,{children:[`Name of the tool. A tool from an MCP server, such as a connector, is recorded as the literal `,_jsx(_components.code,{children:`mcp_tool`}),`, unless it replaces a built-in tool such as `,_jsx(_components.code,{children:`Bash`}),` and takes that tool’s name.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_use_id`})}),_jsxs(_components.td,{children:[`Unique identifier for this tool call. A `,_jsx(_components.a,{href:`#tool-result-event`,children:`tool result event`}),` for the same call has the same value.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_source`})}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`\"builtin\"`}),` for a built-in tool, or `,_jsx(_components.code,{children:`\"mcp\"`}),` or `,_jsx(_components.code,{children:`\"sdk_host_builtin_mcp\"`}),` for a tool from an MCP server`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`decision`})}),_jsxs(_components.td,{children:[`Either `,_jsx(_components.code,{children:`\"accept\"`}),` or `,_jsx(_components.code,{children:`\"reject\"`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`source`})}),_jsxs(_components.td,{children:[`Decision source. One of `,_jsx(_components.code,{children:`\"config\"`}),`, `,_jsx(_components.code,{children:`\"hook\"`}),`, `,_jsx(_components.code,{children:`\"user_permanent\"`}),`, `,_jsx(_components.code,{children:`\"user_temporary\"`}),`, `,_jsx(_components.code,{children:`\"user_abort\"`}),`, or `,_jsx(_components.code,{children:`\"user_reject\"`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`permission_mode`})}),_jsxs(_components.td,{children:[_jsx(_components.a,{href:`https://code.claude.com/docs/en/permission-modes`,children:`Permission mode`}),` active when the call’s permission check began, such as `,_jsx(_components.code,{children:`\"default\"`}),` for `,_jsx(_components.strong,{children:`Manually approve`}),`, `,_jsx(_components.code,{children:`\"auto\"`}),` for `,_jsx(_components.strong,{children:`Automatically approve`}),`, or `,_jsx(_components.code,{children:`\"bypassPermissions\"`}),` for `,_jsx(_components.strong,{children:`Skip all approvals`})]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`classifier_verdict`})}),_jsxs(_components.td,{children:[`The `,_jsx(_components.a,{href:`https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode`,children:`Auto mode`}),` classifier’s verdict on the call, or why Cowork denies the call when the classifier gives no verdict`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`classifier_category`})}),_jsxs(_components.td,{children:[`Built-in rule that the classifier names when it blocks the call, such as `,_jsx(_components.code,{children:`\"data_exfiltration\"`}),`. Sent when `,_jsx(_components.a,{href:`#content-capture`,children:`content capture`}),` includes `,_jsx(_components.code,{children:`toolDetails`}),`.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`request_id`})}),_jsx(_components.td,{children:`API request identifier of the model response that contained this tool call. Absent when that response has no request ID, or when no model response contained the call.`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`tool_parameters`})}),_jsxs(_components.td,{children:[`JSON string containing tool-specific parameters, including `,_jsx(_components.code,{children:`mcp_server_name`}),` and `,_jsx(_components.code,{children:`mcp_tool_name`}),` for MCP tools. When `,_jsx(_components.a,{href:`#content-capture`,children:`content capture`}),` doesn’t include `,_jsx(_components.code,{children:`toolDetails`}),`, this attribute, including those two names, can be absent.`]})]})]})]}),`\n`,_jsxs(_components.p,{children:[`Cowork shows Auto mode as `,_jsx(_components.strong,{children:`Automatically approve`}),`. An event has `,_jsx(_components.code,{children:`classifier_verdict`}),` when the Auto mode classifier decides the call, or when Cowork denies the call because the classifier gives no verdict. An event with `,_jsx(_components.code,{children:`classifier_verdict`}),` reports `,_jsx(_components.code,{children:`source`}),` as `,_jsx(_components.code,{children:`\"config\"`}),`. The attribute takes one of these values:`]}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`\"allow\"`}),`: the classifier approves the call`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`\"block\"`}),`: the classifier blocks the call. A check that fails partway through can also end as `,_jsx(_components.code,{children:`\"block\"`}),`.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`\"no_verdict\"`}),`: the classifier’s check runs but gives no usable verdict, so Cowork denies the call`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`\"unavailable\"`}),`: the check can’t run or can’t finish, for example because the request to the classifier fails, so Cowork denies the call`]}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`For what each `,_jsx(_components.code,{children:`source`}),` and `,_jsx(_components.code,{children:`classifier_verdict`}),` value covers, and for the Auto mode calls that have no `,_jsx(_components.code,{children:`classifier_verdict`}),`, see `,_jsx(_components.a,{href:`https://code.claude.com/docs/en/monitoring-usage#tool-decision-event`,children:`Tool decision event`}),` in the Claude Code documentation. Cowork tasks follow what that section says for Agent SDK sessions.`]}),`\n`,_jsxs(_components.p,{children:[`Claude Desktop 3.1623.0 and later send `,_jsx(_components.code,{children:`permission_mode`}),`, `,_jsx(_components.code,{children:`classifier_verdict`}),`, and `,_jsx(_components.code,{children:`classifier_category`}),`. Claude Desktop 4.16336.0 and later send `,_jsx(_components.code,{children:`request_id`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`event-analysis`,children:`Event analysis`}),`\n`,_jsx(_components.p,{children:`The exported events support a range of analyses:`}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Tool usage patterns`}),`: Analyze tool result events to identify most frequently used tools, success rates, average execution times, and error patterns.`]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Cost monitoring`}),`: Track `,_jsx(_components.code,{children:`cost_usd`}),` from API request events to understand usage trends across users and teams. Group by `,_jsx(_components.code,{children:`user.account_uuid`}),` or `,_jsx(_components.code,{children:`organization.id`}),` for per-user or per-team breakdowns.`]}),`\n`,_jsxs(_components.p,{children:[_jsx(_components.strong,{children:`Performance monitoring`}),`: Track API request durations and tool execution times to identify performance bottlenecks.`]}),`\n`,_jsx(Note,{children:_jsx(_components.p,{children:`Cost values from events are approximations. For official billing data, refer to your billing dashboard.`})}),`\n`,_jsx(Heading,{level:`2`,id:`backend-considerations`,children:`Backend considerations`}),`\n`,_jsx(_components.p,{children:`Your choice of logs backend determines the types of analyses you can perform:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Log aggregation systems`}),` (e.g., Elasticsearch, Loki): Full-text search and log analysis`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Columnar stores`}),` (e.g., ClickHouse): Structured event analysis and complex queries`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Observability platforms`}),` (e.g., Honeycomb, Datadog): Advanced querying, visualization, and alerting`]}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`service-information`,children:`Service information`}),`\n`,_jsx(_components.p,{children:`All events are exported with the following resource attributes:`}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Attribute`}),_jsx(_components.th,{children:`Description`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`service.name`})}),_jsx(_components.td,{children:_jsx(_components.code,{children:`cowork`})})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`service.version`})}),_jsx(_components.td,{children:`Claude app version`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`host.arch`})}),_jsxs(_components.td,{children:[`Host architecture (e.g., `,_jsx(_components.code,{children:`arm64`}),`)`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`os.type`})}),_jsxs(_components.td,{children:[`Operating system type (e.g., `,_jsx(_components.code,{children:`darwin`}),`)`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`os.version`})}),_jsx(_components.td,{children:`Operating system version string`})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`enduser.id`})}),_jsxs(_components.td,{children:[`The signed-in user’s identity, on third-party deployments only. Controlled by the `,_jsx(_components.a,{href:`/third-party/claude-desktop/configuration#enduserattribution`,children:_jsx(_components.code,{children:`endUserAttribution`})}),` setting; see `,_jsx(_components.a,{href:`/third-party/claude-desktop/telemetry#user-attribution`,children:`User attribution`}),`.`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:_jsx(_components.code,{children:`process.owner`})}),_jsx(_components.td,{children:`Operating-system login name`})]})]})]}),`\n`,_jsx(Heading,{level:`2`,id:`security-and-privacy`,children:`Security and privacy`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`Events are only exported when an admin configures the OTLP endpoint`}),`\n`,_jsxs(_components.li,{children:[`The `,_jsx(_components.a,{href:`#content-capture`,children:_jsx(_components.code,{children:`otlpContentCapture`})}),` key on each device sets which content events carry. Each category you list in the key adds its content. The `,_jsx(_components.a,{href:`/third-party/claude-desktop/telemetry#content-capture`,children:`full category list`}),` has two more than these three:`,`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`userPrompts`}),`: user prompt text`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`assistantResponses`}),`: model response text`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children:`toolDetails`}),`: the arguments a tool was called with, in `,_jsx(_components.code,{children:`tool_input`}),` and `,_jsx(_components.code,{children:`tool_parameters`}),`, such as shell commands, file paths, URLs, and search patterns. It also covers the text of a failed tool’s error message, in `,_jsx(_components.code,{children:`error`}),` on the `,_jsx(_components.a,{href:`#tool-result-event`,children:`tool result event`}),`, and the classifier’s rule name in `,_jsx(_components.code,{children:`classifier_category`}),` on the `,_jsx(_components.a,{href:`#tool-decision-event`,children:`tool decision event`})]}),`\n`]}),`\n`]}),`\n`,_jsxs(_components.li,{children:[`On Claude Desktop version 1.17377 or later, events that carry user prompt text also carry model response text by default, even when the key doesn’t list `,_jsx(_components.code,{children:`assistantResponses`})]}),`\n`,_jsxs(_components.li,{children:[`When `,_jsx(_components.code,{children:`otlpContentCapture`}),` isn’t set, current versions of Claude Desktop send metadata only. To make sure a device sends metadata only, set the key to `,_jsx(_components.code,{children:`[]`})]}),`\n`,_jsxs(_components.li,{children:[`Metadata includes `,_jsx(_components.code,{children:`workspace.host_paths`}),`, the paths of the folders a user connects to a task. `,_jsx(_components.code,{children:`otlpContentCapture`}),` doesn’t control this attribute, so events carry the paths even when the key is `,_jsx(_components.code,{children:`[]`}),`. If folder names can be sensitive, configure your telemetry backend to filter or redact it`]}),`\n`,_jsxs(_components.li,{children:[`On first-party deployments, `,_jsx(_components.code,{children:`user.email`}),` is always included in event attributes, so configure your telemetry backend to filter or redact it if this is a concern`]}),`\n`,_jsxs(_components.li,{children:[`On third-party deployments, `,_jsx(_components.code,{children:`user.email`}),` is absent; the export identifies users with the `,_jsx(_components.code,{children:`enduser.id`}),` resource attribute, controlled by the `,_jsx(_components.a,{href:`/third-party/claude-desktop/configuration#enduserattribution`,children:_jsx(_components.code,{children:`endUserAttribution`})}),` setting`]}),`\n`]})]})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"config":{},"pageMetadata":{"title":"Monitoring","description":"Track Cowork usage and activity across your organization with OpenTelemetry","href":"/cowork/monitoring"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[{"title":"Setup","slug":"setup","depth":2,"children":[{"title":"Collector requirements for cloud sessions","slug":"collector-requirements-for-cloud-sessions","depth":3,"children":[]}]},{"title":"Events","slug":"events","depth":2,"children":[{"title":"Content capture","slug":"content-capture","depth":3,"children":[]},{"title":"Event correlation","slug":"event-correlation","depth":3,"children":[]},{"title":"Standard attributes","slug":"standard-attributes","depth":3,"children":[]},{"title":"User prompt event","slug":"user-prompt-event","depth":3,"children":[]},{"title":"Model response event","slug":"model-response-event","depth":3,"children":[]},{"title":"Tool result event","slug":"tool-result-event","depth":3,"children":[]},{"title":"API request event","slug":"api-request-event","depth":3,"children":[]},{"title":"API error event","slug":"api-error-event","depth":3,"children":[]},{"title":"Tool decision event","slug":"tool-decision-event","depth":3,"children":[]}]},{"title":"Event analysis","slug":"event-analysis","depth":2,"children":[]},{"title":"Backend considerations","slug":"backend-considerations","depth":2,"children":[]},{"title":"Service information","slug":"service-information","depth":2,"children":[]},{"title":"Security and privacy","slug":"security-and-privacy","depth":2,"children":[]}],"codeExamples":{}},"jsLinks":["/docs/_mintlify/custom/claude-ai/b857db804a3a9481/desktop-app-nav.js"],"subdomain":"claude-ai","siteName":"Claude.ai Documentation","title":"Monitoring - Claude.ai Documentation","contextualStarterQuestions":[],"navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-12-01T20:15:56.511Z","originalFileLocation":"cowork/monitoring.mdx"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"Track Cowork usage and activity across your organization with OpenTelemetry\">\u003cmeta data-mint-head name=\"application-name\" content=\"Claude.ai Documentation\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Monitoring - Claude.ai Documentation\">\u003cmeta data-mint-head property=\"og:description\" content=\"Track Cowork usage and activity across your organization with OpenTelemetry\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"Claude.ai Documentation\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://claude.com/docs/cowork/monitoring\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://claude-ai.mintlify.site/docs/_mintlify/api/og/v2?division=Administration\u0026amp;title=Monitoring\u0026amp;description=Track+Cowork+usage+and+activity+across+your+organization+with+OpenTelemetry\u0026amp;theme=9a76ca0aba14a40680086237\u0026amp;signature=03b51df6095bdffaba0a3bb1a63e8b9dbf70793575061725a3809d622f6a52f1\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Monitoring - Claude.ai Documentation\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"Track Cowork usage and activity across your organization with OpenTelemetry\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://claude-ai.mintlify.site/docs/_mintlify/api/og/v2?division=Administration\u0026amp;title=Monitoring\u0026amp;description=Track+Cowork+usage+and+activity+across+your+organization+with+OpenTelemetry\u0026amp;theme=9a76ca0aba14a40680086237\u0026amp;signature=03b51df6095bdffaba0a3bb1a63e8b9dbf70793575061725a3809d622f6a52f1\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"Claude.ai Documentation\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#0E0E0E\">\u003clink data-mint-head rel=\"canonical\" href=\"https://claude.com/docs/cowork/monitoring\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/docs/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/docs/cowork/monitoring.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://claude.com/#organization\",\"name\":\"Claude.ai Documentation\",\"url\":\"https://claude.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://mintcdn.com/claude-ai/1fyDNLAICe3KG6rB/logo/light.svg?fit=max\u0026auto=format\u0026n=1fyDNLAICe3KG6rB\u0026q=85\u0026s=e870c19cb781d8a7c7b7d19de53b0a10\"}},{\"@type\":\"WebSite\",\"@id\":\"https://claude.com/docs#website\",\"name\":\"Claude.ai Documentation\",\"url\":\"https://claude.com/docs\",\"publisher\":{\"@id\":\"https://claude.com/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://claude.com/docs/cowork/monitoring#webpage\",\"url\":\"https://claude.com/docs/cowork/monitoring\",\"name\":\"Monitoring\",\"description\":\"Track Cowork usage and activity across your organization with OpenTelemetry\",\"dateModified\":\"2026-12-01T20:15:56.511Z\",\"isPartOf\":{\"@id\":\"https://claude.com/docs#website\"},\"breadcrumb\":{\"@id\":\"https://claude.com/docs/cowork/monitoring#breadcrumb\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://claude.com/docs/cowork/monitoring#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Claude.ai Documentation\",\"item\":\"https://claude.com/docs\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Monitoring\",\"item\":\"https://claude.com/docs/cowork/monitoring\"}]},{\"@type\":[\"Article\",\"TechArticle\"],\"@id\":\"https://claude.com/docs/cowork/monitoring#article\",\"headline\":\"Monitoring\",\"name\":\"Monitoring\",\"description\":\"Track Cowork usage and activity across your organization with OpenTelemetry\",\"url\":\"https://claude.com/docs/cowork/monitoring\",\"mainEntityOfPage\":{\"@id\":\"https://claude.com/docs/cowork/monitoring#webpage\"},\"dateModified\":\"2026-12-01T20:15:56.511Z\",\"publisher\":{\"@id\":\"https://claude.com/#organization\"},\"isPartOf\":{\"@id\":\"https://claude.com/docs#website\"}}]}\u003c/script>","agentPointerHref":"/docs/cowork/monitoring.md","siteName":"Claude.ai Documentation","nav":{"global":null,"tabs":[{"tab":"Welcome","pages":[{"title":"Welcome","href":""}]},{"tab":"Using Claude","hidden":true,"pages":[{"title":"Using Claude","href":"/using-claude/overview"}]},{"tab":"Customize Claude","pages":[{"title":"Customize Claude","href":"/extend/overview"}]},{"tab":"Build for Claude","pages":[{"title":"Build for Claude","href":"/build/overview"}]},{"tab":"Cowork","groups":[{"group":" ","pages":[{"title":"Overview","href":"/cowork/overview"},{"title":"Changelog","href":"/cowork/changelog"}]},{"group":"Features","pages":[{"title":"Run tasks in the background with Dispatch","href":"/cowork/guide/dispatch"},{"title":"Network access for shell commands","href":"/cowork/guide/network-access"},{"title":"Install plugins","href":"/cowork/guide/plugins"},{"title":"Organize work with projects","href":"/cowork/guide/projects"},{"title":"Keep a folder connected after it's renamed or moved","href":"/cowork/guide/renamed-folders"},{"title":"Answer when Claude asks to fetch a web page","description":"Which links Claude fetches without asking in a Cowork task that runs on your computer, and when it asks you first.","href":"/cowork/guide/web-links"}]},{"group":"Administration","pages":[{"title":"Monitoring","href":"/cowork/monitoring"},{"title":"Set up Cowork (local mode) for a HIPAA-ready organization","sidebarTitle":"HIPAA setup","description":"Prepare members' computers to run Cowork (local mode) under the HIPAA configuration. Covers the Claude Desktop policy, network limits, and local data.","href":"/cowork/hipaa-setup"}]}]},{"tab":"Claude Tag","pages":[{"title":"Claude Tag","href":"/claude-tag/overview"}]},{"tab":"Organization","hidden":true,"pages":[{"title":"Organization","href":"/organization/overview"}]},{"tab":"Claude for M365","pages":[{"title":"Claude for M365","href":"/office-agents/overview"}]},{"tab":"Claude Science desktop app","pages":[{"title":"Claude Science desktop app","href":"/claude-science/overview"}]},{"tab":"Claude Science in Claude","pages":[{"title":"Claude Science in Claude","href":"/claude-science-in-claude/overview"}]},{"tab":"Claude on third-party platforms","pages":[{"title":"Claude on third-party platforms","href":"/third-party/claude-desktop/overview"}]},{"tab":"Claude self-hosted","hidden":true,"pages":[{"title":"Claude self-hosted","href":"/third-party/claude-desktop/self-hosted/overview"}]},{"tab":"Claude for Government","pages":[{"title":"Claude for Government","href":"/government/overview"}]}]},"basePath":"","title":"Monitoring - Claude.ai Documentation","deploymentId":"dpl_2XYgqAEo2Z87hCspE7GmXvEteEBv","buildId":"dpl_2XYgqAEo2Z87hCspE7GmXvEteEBv","dynamics":[],"chunks":[]}

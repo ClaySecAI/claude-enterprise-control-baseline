@@ -1,7 +1,7 @@
 Enforce network-level access control with Tenant Restrictions | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -109,6 +109,7 @@ value is invalid, a declared continuation slot is missing or extra, or the total
 Supported proxy platforms
 Cato Networks (Tenant Restriction policy)
 Cloudflare Zero Trust / Gateway (HTTP policy, add custom request headers)
+Island (header injection in Island Enterprise Browser, Island Extension, and Secure Web Gateway)
 Netskope (Header Insertion rules)
 Palo Alto Prisma Access (SaaS App Management)
 Zscaler ZIA (Cloud App Control policies)
@@ -138,8 +139,8 @@ Disappointed Reaction
 Neutral Reaction
 Smiley Reaction
 Related Articles
+Access audit logs
 Claude Code FAQ
-Set up the Microsoft 365 connector
-Microsoft 365 connector security guide
 Claude Cowork architecture overview
 Set up Claude for Intune
+Plan for restricted models and access programs
