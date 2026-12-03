@@ -4,20 +4,30 @@ Fetch the complete documentation index at:
 /docs/llms.txt
 Use this file to discover all available pages before exploring further.
 Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+After the September and October 2026 Microsoft 365 updates on Windows, some
+users are missing their chat history and uploaded skills in the Claude add-in.
+Anthropic is working with Microsoft to solve this issue. In the meantime, see
+what you and your IT team can do
+.
 Claude for Outlook is an add-in that brings Claude into your Outlook inbox
 and calendar. It is built for professionals whose work runs through email,
 including private equity and investment banking associates managing deal
 flow, in-house legal teams running counterparty negotiations, and
 consultants tracking multiple client threads.
-Claude for Outlook is currently in beta and available to Pro, Max, Team,
+Claude for Outlook is generally available to Pro, Max, Team,
 and Enterprise plans.
-​
+It is not available on the Free plan. If you connect through a
+third-party platform
+, you can use
+the add-in without a Claude account.
 What you can do
 With Claude for Outlook, you can:
 Triage your unread inbox into what needs you, what Claude can handle,
 and what is noise.
-Draft replies, reply-alls, and forwards in your voice, landed unsent in
-Outlook’s compose pane.
+Draft replies, reply-alls, and forwards, in your voice if you let Claude
+learn it, landed unsent in Outlook’s compose pane.
 Summarize long threads into decisions made, open items, and who owes
 what, with per-email citations.
 Read
@@ -29,20 +39,33 @@ Find meeting times across attendees and draft invites into Outlook’s
 native appointment form.
 Prep for your next meeting with a one-page brief of recent threads and
 attached documents.
-​
 Get started with Claude for Outlook
-​
 Supported versions
 Claude for Outlook runs on the following Outlook clients.
 Outlook on the web
 Outlook on Windows, both new Outlook and classic Outlook, with a
 Microsoft 365 subscription
 Outlook on Mac with a Microsoft 365 subscription
+In Outlook on the web with Chrome or Microsoft Edge at version 137 or
+earlier, Claude may not be able to search your mailbox, read attachments, or
+change a draft you have open. The same applies to Outlook on Windows when the
+Microsoft Edge WebView2 Runtime, which Outlook uses to show add-ins, is at
+version 137 or earlier. See
+Claude cannot search, read attachments, or change an open draft
+.
 The following are not supported: Outlook 2016 and 2019 perpetual or
 volume-licensed editions, Outlook on iOS, Outlook on Android, and
 mailboxes hosted on Exchange on-premises. Exchange Online through
 Microsoft 365 is required.
-​
+Shared mailboxes and mailboxes you open as a delegate are also not
+supported. Claude for Outlook searches, triages, and moves mail only in
+your own mailbox.
+Gmail, Yahoo, iCloud, IMAP, and POP accounts added to Outlook are not
+supported. Microsoft states that Outlook on Windows does not support add-ins
+on these accounts.
+Anthropic has not tested Claude for Outlook with Outlook 2021 or 2024
+perpetual or volume-licensed editions, including Office LTSC. Microsoft
+ended support for Office 2021 and Office LTSC 2021 on October 13, 2026.
 Install for yourself
 1
 Open the marketplace listing
@@ -54,35 +77,72 @@ Install the add-in
 Select “Get it now” to install.
 3
 Open Claude in Outlook
-Open Outlook, open any email, select the Claude button in the message
-ribbon, and sign in with your Claude account.
-If you do not see the Claude button on the message, open the overflow menu
-on the reading pane, choose Customize actions, and check Claude under
-Apps. It then appears on every message and in the Home ribbon.
-​
+Open Outlook, then open or select an email. Select the Claude button
+and sign in with your Claude account.
+The add-in may not appear right away in desktop Outlook. If you do not see
+the Claude button, restart Outlook.
+The button is labeled Claude, and each Outlook client puts it in a
+different place.
+Outlook on the web and new Outlook on Windows
+: open or select a
+message, select Apps on its action bar or More apps on the ribbon, then
+select Claude. To keep Claude on the ribbon and the action bar, select
+More apps on the ribbon, right-click Claude, and select Pin.
+Classic Outlook on Windows
+: set the Reading Pane to Right or Bottom
+in the View tab, because Microsoft states that add-ins are unavailable
+otherwise. Select a message, then select Claude on the Home tab of the
+ribbon. If Claude is not there, select All Apps on the ribbon, then
+select Claude. With the Simplified Ribbon, All Apps is behind the
+ellipsis button. If the message is open in its own window, look on the
+ribbon of that window.
+Outlook on Mac
+: set the Reading Pane to Right or Below in the View
+menu, because Microsoft states that add-ins are unavailable otherwise.
+Select a message, then select Claude on the toolbar. If Claude is not
+there, select the ellipsis button on the toolbar, then select Claude.
+Your organization’s Microsoft 365 administrator may need to let you install
+store add-ins, or deploy Claude for Outlook for you. Features that
+look beyond the open email, such as triage, search, and free/busy lookups,
+also need a one-time approval to read your mailbox, which in some
+organizations only an administrator can give. See
+Troubleshoot installation and setup
+.
+Remove the add-in
+Where you remove Claude for Outlook depends on your Outlook client.
+In Outlook on the web and Outlook on Windows, select More Apps on the
+navigation bar or All Apps on the ribbon, then Add apps. On the Apps page,
+select Manage your apps, find Claude, and select More options, then
+Remove. Microsoft’s
+Use add-ins in Outlook
+page gives these steps for new Outlook. In classic Outlook, the button after
+All Apps is Add Apps or Get Add-ins, depending on your version or account
+type. Get Add-ins opens the Add-Ins for Outlook dialog instead of the Apps
+page, so remove Claude there.
+In Outlook on Mac, open the
+Add-Ins for Outlook dialog
+in a browser and
+remove Claude there.
+If there is no option to remove it, your administrator manages the add-in.
+Ask them to remove it.
 Deploy to your organization
 Organization admins can deploy Claude for Outlook through the Microsoft
 365 Admin Center.
 1
-Allow Office Store access
+Open Integrated apps
 In the
 Microsoft 365 Admin Center
 , go
-to Settings, Org Settings, User owned apps and services, and turn on
-“Let users access the Office Store”
-.
+to Settings, then Integrated apps.
 2
-Open Integrated apps
-Go to Settings, then Integrated apps.
-3
 Find the add-in
 Search for “Claude for Outlook” in Microsoft AppSource.
-4
+3
 Deploy
 Deploy the add-in to your organization or to specific people. See
 Microsoft’s deployment guide
 for assignment options.
-5
+4
 Grant Microsoft Graph consent
 Complete the
 Microsoft Graph admin consent
@@ -101,16 +161,27 @@ Individual users can still
 install the add-in themselves
 .
 After installation, team members open Outlook, open any email, select the
-Claude button in the message ribbon, and sign in with their Claude
-credentials. Pinning the task pane keeps it open as you move between
+Claude button, and sign in with their Claude credentials. See
+Install for yourself
+for where each Outlook client
+puts the button. Pinning the task pane keeps it open as you move between
 messages.
-Organizations that have disabled “Let users access the Office Store” may
-find that admin-deployed add-ins don’t appear for users. To work around
-this, deploy using the manifest XML file described below.
-​
+You do not need to turn on the setting that lets users access the Office
+Store, which Microsoft now calls Microsoft Marketplace, to deploy Claude for
+Outlook.
+Microsoft states
+that the setting does not apply to Outlook add-ins. If the add-in does not
+appear for people 72 hours after you deploy it from the store, deploy it
+from the manifest file instead, as described in
 Install from a manifest file
-If your organization blocks the Microsoft Store, an IT administrator can
-deploy the add-in by uploading its manifest file directly.
+.
+People who install the add-in for themselves need the
+My Marketplace Apps user role
+in Exchange Online. Microsoft enables that role for everyone by default, so
+check whether your organization removed it.
+Install from a manifest file
+If deploying from the store does not work for your organization, an IT
+administrator can deploy the add-in by uploading its manifest file directly.
 1
 Download the manifest
 Download the
@@ -124,27 +195,185 @@ Microsoft 365 Admin Center
 to Settings, then Integrated apps.
 3
 Upload the add-in
-Select Upload custom apps, then Office Add-in. Choose “I have a
-manifest file on this device”, select the file you downloaded, and
-upload it.
+Select Upload custom apps, then Office Add-in. Choose the option to
+upload a manifest file from your device, select the file you downloaded,
+and upload it.
 4
 Assign people
 Choose your deployment scope: the entire organization, specific
 people, specific groups, or just yourself for testing.
 5
 Deploy
-Review the settings and select Deploy. The add-in appears within
-minutes for most people. Full organization rollout can take up to 24
-hours on the Microsoft 365 side.
+Review the settings and select Finish deployment. The add-in can take
+up to 72 hours to appear for everyone, and people may need to restart
+Outlook to see it.
 6
 Grant Microsoft Graph consent
-Complete the consent step in the next section.
-​
+Complete the
+Microsoft Graph admin consent
+step below.
+Troubleshoot installation and setup
+Find your symptom below.
+The Claude button is missing after you install
+Open or select a message first, then look where your Outlook client puts
+the button.
+Install for yourself
+lists the place
+for each client. The add-in may not appear right away in desktop Outlook,
+so restart Outlook if you still do not see the button.
+”Get it now” does nothing or returns to the same page
+Add-ins are installed on a mailbox, not on a device. Sign in to the listing
+page with the same Microsoft account that you use in Outlook, then select
+“Get it now” again.
+If the install still does not complete, your organization may restrict who
+can install Outlook add-ins. In Exchange Online, the
+My Marketplace Apps user role
+controls whether people can install add-ins from the store for themselves.
+Ask your Microsoft 365 administrator to assign you that role or to
+deploy Claude for Outlook to your organization
+.
+You use a Gmail, Yahoo, iCloud, IMAP, or POP account in Outlook
+These accounts are not supported. Claude for Outlook needs a mailbox on
+Exchange Online, as described in
+Supported versions
+.
+You use a Free Claude account
+Claude for Outlook is not available on the Free plan. You can install the
+add-in, but you cannot finish signing in. After you select “Connect” on the
+page that opens in your browser, it says which plans include the add-in and
+links to the upgrade page. The Claude pane keeps showing your sign-in code
+until it expires.
+To use Claude for Outlook, upgrade your plan. Then sign in again from the
+Claude pane: select “Start over” if the code expired, “Continue in browser” if
+your code still shows, or “Log in”.
+If you also belong to an organization on a Team or Enterprise plan, you do
+not need to upgrade. On the page in your browser, select “Try a different
+account”, choose that organization, and select “Connect” again.
+Mailbox features are unavailable
+Features that look beyond the open email, such as triage, search, and
+free/busy lookups, need a one-time approval to read your mailbox. If the
+setup screen says “Your admin needs to approve access”, select “Copy link
+for your admin” and send the link to your Microsoft 365 administrator.
+After they approve, select “I’ve been approved”. See
+Grant Microsoft Graph consent
+for what
+the administrator does.
+If the setup screen says “Your admin needs to grant you access”, your
+organization requires each person to be assigned to Claude, and you are not
+assigned yet. Select “Copy request for your admin” and send the text to your
+Microsoft 365 administrator. After they assign you, select “I’ve been
+assigned”.
+You do not have to wait for your administrator. Select “Continue without
+mailbox access” to use Claude on the email you have open. The other features
+stay off until your administrator acts.
+If you already continued, select the warning button in the row with the +
+button at the message box. It offers the same link or request for your
+administrator, and Retry for after they act.
+If the setup screen says “This Outlook client doesn’t support Microsoft
+Graph sign-in”, approval will not help, because this Outlook client cannot
+use triage, search, or free/busy lookups. Unless your organization requires a
+sensitivity label check, reading and drafting on the open email still work,
+so select “Continue without mailbox access” to keep going.
+To use those features, update Outlook to a current Microsoft 365
+subscription version, or use Outlook on the web.
+If a screen titled “Can’t check this email’s label” says “This Outlook client
+doesn’t support Microsoft Graph sign-in”, your organization requires a
+sensitivity label check that this client cannot run. That screen has no
+“Continue without mailbox access” option, and Try again will not help. To use
+Claude on that email, update Outlook or use Outlook on the web.
+If access is already approved and Claude also cannot read attachments or
+change a draft you have open, see
+Claude cannot search, read attachments, or change an open draft
+.
+The setup screen says “Couldn’t connect to Microsoft Graph”
+This message can mean that access to your mailbox has not been approved
+yet, or that sign-in failed for another reason. Select Retry, and complete
+the Microsoft sign-in if a window opens. If the window says “Need admin
+approval”, your Microsoft 365 administrator needs to approve access for your
+organization, as described in
+Grant Microsoft Graph consent
+. If the
+screen changes to “Your admin needs to approve access” or “Your admin needs
+to grant you access”, follow
+Mailbox features are unavailable
+.
+If it still fails, ask your Microsoft 365 administrator whether they have
+completed
+Microsoft Graph consent
+. If the
+screen shows “Copy error for support”, send them the copied text. If it shows
+“Copy link for your admin”, send them the link. To use Claude in the meantime,
+select “Continue without mailbox access”. Triage, search, and free/busy lookups
+stay off until the connection works.
+The setup screen says “Connect your mailbox”
+Claude uses your mailbox for search, triage, and calendar, and has not
+connected to it yet. Select “Connect mailbox” and follow the steps from
+Microsoft. If Microsoft says an admin must approve, select “Copy link for your
+admin” and send the link to your Microsoft 365 administrator. See
+Grant Microsoft Graph consent
+for what the
+administrator does.
+To use Claude in the meantime, select “Continue without mailbox access”.
+Triage, search, and free/busy lookups stay off until the connection works.
+To connect later, select the warning button in the row with the + button at
+the message box. It offers “Connect” and “Copy link”.
+The Claude pane is blank or does not load
+If the pane shows “Claude couldn’t load Office’s add-in library”, your
+network may be blocking
+appsforoffice.microsoft.com
+. Ask your IT
+administrator to allow that address, then reopen the pane.
+If the pane stays blank, check that your Outlook is one of the
+supported versions
+. Outlook 2016 and 2019 perpetual
+or volume-licensed editions can run add-ins in an older browser engine, and
+the Claude pane may stay blank there. Update to a current Microsoft 365
+subscription version of Outlook, or use Outlook on the web.
+Claude cannot search, read attachments, or change an open draft
+If only features that look beyond the open email, such as triage, search,
+and free/busy lookups, do not work, mailbox access may not be approved yet.
+See
+Mailbox features are unavailable
+.
+If Claude also cannot read attachments on the open email or change a draft
+you have open, check the causes below.
+An older version of Chrome or Microsoft Edge in Outlook on the web
+:
+at version 137 or earlier, these features may not work. Update the browser
+to the latest version, then restart it. If you cannot update it, ask your
+IT administrator.
+An older WebView2 Runtime in Outlook on Windows
+: Outlook on Windows
+shows add-ins in the Microsoft Edge WebView2 Runtime, and at version 137
+or earlier these features may not work. The runtime updates itself by
+default, separately from Outlook and Microsoft 365 updates. If it is out
+of date, your organization may manage its updates. Ask your IT
+administrator to update it to the latest version, then restart Outlook.
+See
+Microsoft’s guidance on WebView2 and Microsoft 365 Apps
+.
+A content blocker
+: some content blockers, such as ad blockers, have
+the same effect, even in a current browser. Turn off the content blocker,
+then reload the page or restart Outlook, and try again.
+Outlook shows “Claude is unavailable for this email” or “Can’t check this email’s label”
+Your organization blocks sensitivity labels, and the email has a blocked
+label or Claude could not check its label. See
+Block documents and email by sensitivity label
+.
+Messages fail or the model menu is missing on a third-party platform
+On a third-party platform, Outlook supports fewer models than Excel,
+PowerPoint, and Word. See
+Outlook messages fail or the model menu is missing
+.
 Grant Microsoft Graph consent
 Claude for Outlook reads mail and calendar data through Microsoft Graph.
-This requires a one-time tenant-wide grant from a Global Administrator
-and is separate from the Integrated apps deployment.
-Have a Global Administrator open the following admin consent link in a
+This needs a one-time grant for your whole tenant, separate from the
+Integrated apps deployment. A Global Administrator or a Cloud Application
+Administrator can give it.
+If your organization blocks sensitivity labels, people see “Can’t check this
+email’s label” on received email until consent is granted.
+Have one of these administrators open the following admin consent link in a
 browser where they are signed in to your Microsoft 365 tenant.
 https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=c2995f31-11e7-4882-b7a7-ef9def0a0266&scope=https://graph.microsoft.com/Mail.ReadWrite%20https://graph.microsoft.com/Calendars.Read%20https://graph.microsoft.com/User.Read%20offline_access&redirect_uri=https://pivot.claude.ai/auth/callback
 The administrator sees a Microsoft permissions screen listing
@@ -158,17 +387,19 @@ offline_access
 .
 After they select Accept, all users in the organization
 can use Claude for Outlook without additional Microsoft prompts. The grant
-takes effect immediately. Only the add-in rollout in the previous step can
-take up to 24 hours.
-If this step is skipped, every user sees a “Need admin approval” message
-when Claude first tries to read mail or calendar data.
+takes effect immediately. Only the add-in rollout itself can take up to 72
+hours.
+If this step is skipped, people may see “Connect your mailbox”, “Your admin
+needs to approve access”, or “Couldn’t connect to Microsoft Graph” on the
+Claude setup screen.
+If they try again from there, Microsoft may show its own “Need admin
+approval” window.
 The redirect to
 pivot.claude.ai
 after consent carries only the consent
 outcome, never a token or authorization code. See
 Why sign-in redirects through pivot.claude.ai
 for what each redirect carries and how to verify it in a network capture.
-​
 Use your own Entra app instead
 If your organization’s policy does not permit consenting to a third-party
 multi-tenant application, register a single-tenant application in the
@@ -247,7 +478,6 @@ instead of
 editing the file. See
 Deploy to Outlook
 .
-​
 Deploy in a US Government or national cloud
 If your Microsoft 365 tenant is in GCC High, DoD, or 21Vianet, register
 your own Entra application with
@@ -282,41 +512,51 @@ rather than derived at runtime. DoD tenants share an authority host with
 GCC High, so
 graph_cloud=us-gov-dod
 is always required for DoD.
-​
 Connect through a third-party platform
 If your organization routes API traffic through an internal LLM gateway,
-Amazon Bedrock, Google Cloud Vertex AI, or Azure AI Foundry, you can use
+Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry, you can use
 the add-in without Claude accounts. This is the same gateway pattern used
 by Claude Code.
 For setup instructions and gateway requirements, see
 Use Claude for M365 with third-party platforms
 .
-​
 Triage your inbox
 Ask Claude what needs your attention. Claude reads your unread mail and
 attachments and sorts them into three groups: action items for you, items
 Claude can handle for your review, and noise you can archive in one
 selection. Each action item carries a one-line reason. Items Claude can
-handle, such as scheduling asks, acknowledgments, and standard-form
-documents, arrive pre-drafted.
+handle, such as short acknowledgments, come with an action Claude proposes,
+and Claude drafts the replies when you say so.
 Prompts to try:
 “What needs me?”
 “Draft replies for everything you can handle”
 “Archive all the calendar responses and newsletters”
-​
 Draft replies in your voice
 Tell Claude what you want to say. It drafts the reply into Outlook’s
-native compose pane, unsent. Tone is learned from your sent folder, so
-the draft matches your sentence length and formality register. Claude
-leaves the closing off so Outlook can append your configured signature
-without duplication.
+native compose pane, unsent. If you say yes when Claude asks during setup,
+or select “Learn my writing style” under Writing style in Settings and
+confirm, Claude reads your recent sent mail once and writes a style guide, so
+the draft matches your sentence length and formality register. Claude does
+not read your sent mail to write the guide at any other time. It can still
+read sent messages for other tasks, such as drafting a reply. To update the
+guide, select the button again, edit it in Settings, or tell Claude in chat how
+drafts should sound. Claude shows you the change to the guide in a card and
+saves it only if you allow it. Claude suggests such changes while “Let Claude
+suggest improvements” is on under Instructions in Settings. To delete the style
+guide, Claude’s
+scratchpad, and what Claude learned from your edits on this device, select
+“Delete what Claude
+has learned about my writing” under Writing style in Settings. Claude usually
+ends a draft with your sign-off from the guide, or, with no guide or one that
+doesn’t say, a short closing and your first name, even if Outlook adds your
+signature below it. If the guide says you don’t sign off, Claude adds none. To
+change how drafts end, tell Claude.
 Claude chooses reply versus reply-all deliberately and warns before adding
 anyone who was not on the thread.
 Prompts to try:
 “Reply to this and agree to the extension, push back on the fee”
 “Reply-all thanking everyone and confirming Thursday works”
 “Forward this to Dana with a two-line summary”
-​
 Summarize long threads
 Claude reads the entire conversation, including every reply and forward,
 and tells you what has been decided, what is still open, and who owes
@@ -325,7 +565,6 @@ citation opens that message in Outlook.
 Prompts to try:
 “What’s been decided and what’s still open?”
 “Who owes what on this thread?”
-​
 Read attachments inline
 Claude reads
 .docx
@@ -343,24 +582,28 @@ sidebar instead.
 Prompts to try:
 “Summarize the attached memo”
 “What’s in the spreadsheet on this email?”
-​
 Search your mailbox
-Ask Claude to find a past conversation by topic, not only by keywords.
+Ask Claude to find a past conversation by topic. Claude searches your mailbox
+by keyword, using words it picks from your request.
 Results return as citations that open the source message in Outlook so
 you can verify every answer against the original email.
 Prompts to try:
 “When did we last discuss the cap with Fernwood?”
 “Find the email where Dana sent the revised term sheet”
-​
 Find time and create events
 Claude checks free/busy for everyone whose calendar you can see and
 proposes slots that respect working hours and existing holds. The invite
 is drafted into Outlook’s native appointment form with attendees, subject,
 and agenda for you to review and send.
+To make a meeting repeat, open it for editing as the organizer and ask
+Claude. This works on a new invite, a saved meeting, or a whole series.
+Claude lists the pattern, dates, time, and time zone it will set and waits
+for you to allow the change. Nothing is saved or sent until you click Save
+or Send in Outlook. All-day events are not supported.
 Prompts to try:
 “Find 30 minutes with Dana and the Fernwood team next week”
 “Block Thursday afternoon for deep work”
-​
+“Make this weekly through the end of June”
 Prep for meetings
 For your next event, Claude pulls the last thread with each attendee and
 any attached documents into a one-page brief, so you walk in knowing the
@@ -368,7 +611,6 @@ open items and what each person last said.
 Prompts to try:
 “Prep me for my 2pm”
 “What’s open with Dana before our call?”
-​
 Work across M365 apps
 Claude for Outlook shares context with Claude for Excel, PowerPoint, and
 Word, so Claude can work across your open Office apps in a single
@@ -378,41 +620,88 @@ an email into an open Excel model, without copying between apps.
 For setup instructions, see
 Work across M365 apps
 .
-​
 Model availability
-When you sign in with a Claude account, you can choose between Claude
-Opus 4.7, Opus 4.6, and Sonnet 4.6. When you connect through a
-third-party platform such as Vertex AI, Azure AI Foundry, or an LLM
-gateway, Opus 4.7 is the only officially supported model.
-​
+When you sign in with a Claude account and connect directly to Anthropic, you
+can choose from the models in the
+model menu, which depend on your plan and your organization’s settings. When
+you connect through a
+third-party platform such as Amazon Bedrock, Vertex AI, Microsoft Foundry,
+or an LLM gateway, Claude for Outlook supports Claude Opus 4.7 and later
+and Claude Sonnet 5 and later. Earlier model generations are not available
+in Outlook on those platforms. If messages fail or the model menu is missing,
+see
+troubleshooting for third-party platforms
+.
 How Claude accesses your mailbox
 Claude reads the email or event you have open via Office.js. For anything
 that spans your mailbox or calendar, including thread retrieval, search,
 free/busy lookups, and move or flag operations, Claude uses Microsoft
 Graph. All Graph calls run in your browser, and the Graph access token
 stays in the browser’s MSAL cache and is never sent to Anthropic.
-Claude never sends mail or invites on its own. The add-in does not request
+The add-in never sends mail or invites. It does not request
 the
 Mail.Send
 permission. Every draft lands unsent in Outlook’s compose
 or appointment form, and you click Send.
 Outlook mailbox access: the open item comes through Office.js, broader mailbox actions use Microsoft Graph, and the Graph token stays in the browser.
-Where mailbox content goes after Claude reads it depends on how you sign
-in.
-​
-When you sign in with a Claude account
+Claude asks for your approval before it uses the add-in’s own access to
+search your email by keyword or date, or to list more than 25 emails from
+your folders in a single step. A step is one piece of code that Claude runs,
+and a request can take several steps.
+Without asking, in each step Claude can list up to 25 emails from your
+folders, such as the newest emails in a folder or the emails from one sender,
+and can open emails it has already found. Over several steps, Claude can read
+more than 25 emails in total without asking. It can also read the emails you
+select in Outlook and the conversation you have open. These don’t count
+toward the 25.
+To stop being asked on this device, select “Always allow mailbox search” on
+the approval card, or turn on the “Always allow mailbox search” switch in
+Settings. Selecting the button on the card turns on the same switch, so you
+can check it or turn it off in Settings later.
+While that switch is on, Claude also reads the subject, sender, date, and a
+short preview of up to five emails in your mailbox that involve or mention
+one person: the sender of the message you have open or, if you sent that
+message, its first recipient other than you. Turn the switch off in Settings
+to stop these lookups and to be asked again.
+Connectors are separate from the add-in’s own access. A
+connector
+, such as Microsoft 365,
+can send mail, messages, or invites. Claude asks for your approval before
+each connector action, unless you selected the “Always allow” button for that
+connector, such as “Always allow Microsoft 365 tools”, on its approval card.
+Some approval cards have no “Always allow” button, and Claude asks every
+time:
+Some actions always need your approval, such as sending mail or Teams
+messages through the Microsoft 365 connector. The card says “This tool
+requires your approval each time it is used.”
+If you
+connect directly to Anthropic
+,
+your Claude organization’s admins may have removed the button for every
+connector, for one connector, or for some of a connector’s tools. The card
+says “Your organization requires approval each time this tool is used.”
+Claude then asks even if you selected “Always allow” for that connector
+before.
+When Claude searches mail through a connector, that connector’s approval
+applies, not the “Always allow mailbox search” switch.
+On a third-party platform, the Microsoft 365 connector that Anthropic hosts
+isn’t supported. See
+Microsoft 365 connector
+.
+Where mailbox content goes after Claude reads it depends on how you
+connect.
+When you connect directly to Anthropic
 Mailbox content that Claude reads becomes part of the prompt sent to
 api.anthropic.com
 . Standard API retention applies: see
 Data retention and audit
 . The add-in does not
 keep a server-side copy or index of your mailbox.
-​
 When you connect through a third-party platform
 The prompt goes only to the inference endpoint you configured, such as
-Amazon Bedrock, Vertex AI, Azure AI Foundry, or an LLM gateway. On Amazon
+Amazon Bedrock, Vertex AI, Microsoft Foundry, or an LLM gateway. On Amazon
 Bedrock, Vertex AI, or a gateway that routes to them, no mailbox content
-reaches Anthropic. On Azure AI Foundry, Anthropic operates the Claude models
+reaches Anthropic. On Microsoft Foundry, Anthropic operates the Claude models
 and processes prompts as an independent processor for Microsoft, as
 described in
 Claude in Microsoft Foundry
@@ -421,25 +710,29 @@ See
 Use Claude for M365 with third-party platforms
 for configuration details. The add-in does not keep a server-side copy or
 index of your mailbox.
-​
 Chat history
-Chat history is stored locally in your browser using IndexedDB.
-Conversations are not stored on Anthropic’s servers and are not synced
-across devices or browsers. You can clear all chat history from Settings
-at any time. The local store is also cleared when you clear your browser
-data. Chat history is specific to the combination of the add-in surface,
-your user ID, and your organization ID, so your Excel and Outlook
-histories are separate. Reinstalling the add-in or switching between
-Claude add-ins does not remove it. See
+Chat history is stored locally in your browser using IndexedDB. It is
+not synced across devices or browsers. You can clear all chat history
+from Settings at any time, which also deletes what Claude has learned
+about your writing. Signing out of Claude in Outlook deletes both. The
+local store is also cleared when you clear your browser data. Chat history is specific to the combination of
+the add-in surface, your user ID, and your organization ID, so your
+Excel and Outlook histories are separate. Reinstalling the add-in or
+switching between Claude add-ins does not remove it. See
 Data storage and retention
 for where it
 sits on disk and how long it is kept.
-​
+When you sign in with a Claude account and connect directly to
+Anthropic, the add-in sends your
+conversations to Anthropic, including the content Claude reads from your
+mailbox and calendar, and any files you attach. Clearing chat history
+removes only the copy in your browser. It does not delete the messages
+or attached files that Anthropic keeps.
 Data retention and audit
 For Claude for Outlook use, inputs and outputs are deleted on Anthropic’s
 backend within 30 days of receipt or generation, except as described in
 How long do you store my organization’s data?
-Enterprise organizations can route full audit telemetry from Claude for
+Enterprise organizations can route audit telemetry from Claude for
 Outlook to their own OpenTelemetry collector for integration with a SIEM
 or observability platform. See
 Configure a custom OpenTelemetry collector
@@ -449,9 +742,25 @@ data retention settings your organization may have configured and is not
 included in Enterprise audit logs. For Enterprise organizations with the
 Compliance API
 enabled, Claude for Outlook sessions are included in the Compliance API.
-This coverage is in public beta and requires no additional setup: the
-same Compliance Access Keys apply.
-​
+This coverage requires no additional setup: the same Compliance Access
+Keys apply.
+Unsupported capabilities
+Claude for Outlook does not support the following.
+Warnings when you select Send. Claude for Outlook does not use
+Outlook’s Smart Alerts, so it does not check or hold a message or
+invite when you select Send. To have a draft checked, ask Claude to
+review it before you send.
+Shared mailboxes and mailboxes you open as a delegate.
+Mailbox-wide features without Microsoft Graph consent. Features that
+look beyond the open email or event, such as search, triage, reading a
+whole thread, free/busy lookups, and move or flag actions, need
+Microsoft Graph consent. In an organization, an administrator can grant
+it once for everyone, as described in
+Grant Microsoft Graph consent
+.
+For the Outlook versions and mailboxes that are not supported, see
+Supported versions
+.
 Prompt injection risks
 Be cautious with email from external or untrusted senders. Email bodies
 and attachments are untrusted input and may contain instructions intended
@@ -464,18 +773,23 @@ did not ask for. Claude may interpret these instructions as legitimate
 requests.
 Review every draft and inbox action before accepting it, especially when
 working with email from external or untrusted senders.
-​
-Recommended use during beta
-As a beta feature, Claude for Outlook is not recommended for:
-Unattended sending. Claude never sends mail or invites on its own; every
-draft lands unsent for your review.
+Current limitations
+Claude for Outlook is not recommended for:
+Unattended sending. The add-in never sends mail or invites; every
+draft lands unsent for your review. Some connectors can send. After you
+select the “Always allow” button for such a connector, Claude can send
+through it without asking, except for actions that
+still ask every time
+, such as
+sending mail through the Microsoft 365 connector.
 Client-facing or counterparty correspondence without reading the draft
 first.
 Replacing your judgment on which emails matter or how to handle a
 relationship.
 Mailboxes containing privileged or regulated data without appropriate
 organizational controls.
-To use Claude for Outlook safely and effectively:
+Best practices
+Follow these guidelines to use Claude for Outlook safely and effectively.
 Review drafted replies and invites before sending, especially recipient
 lists.
 Verify thread summaries against the cited source emails for high-stakes
@@ -483,8 +797,5 @@ conversations.
 Apply appropriate Microsoft 365 permissions and Conditional Access
 policies for the add-in.
 Maintain human oversight for anything leaving your organization.
-Was this page helpful?
-Yes
-No
-Assistant
-Responses are generated using AI and may contain mistakes.
+{"docsConfig":{"theme":"mint","$schema":"https://mintlify.com/docs.json","name":"Claude.ai Documentation","colors":{"primary":"#0E0E0E","light":"#D4A27F","dark":"#0E0E0E"},"logo":{"light":"https://mintcdn.com/claude-ai/1fyDNLAICe3KG6rB/logo/light.svg?fit=max\u0026auto=format\u0026n=1fyDNLAICe3KG6rB\u0026q=85\u0026s=e870c19cb781d8a7c7b7d19de53b0a10","dark":"https://mintcdn.com/claude-ai/1fyDNLAICe3KG6rB/logo/dark.svg?fit=max\u0026auto=format\u0026n=1fyDNLAICe3KG6rB\u0026q=85\u0026s=80cc0b06d8fd9aeefec8acb226de6866"},"favicon":"https://mintcdn.com/claude-ai/N9YeVEPVxANlc2We/favicon.ico?fit=max\u0026auto=format\u0026n=N9YeVEPVxANlc2We\u0026q=85\u0026s=a22e48fa0189917f9be516d4a555898c","background":{"color":{"light":"#FDFDF7","dark":"#09090B"}},"navbar":{"links":[{"href":"https://support.anthropic.com","label":"Support"}],"primary":{"type":"button","label":"Go to Claude","href":"https://claude.ai"}},"footer":{"socials":{"x":"https://x.com/AnthropicAI","linkedin":"https://www.linkedin.com/company/anthropicresearch"},"links":[{"header":"Company","items":[{"label":"Anthropic","href":"https://www.anthropic.com/company"},{"label":"Careers","href":"https://www.anthropic.com/careers"},{"label":"Economic Futures","href":"https://www.anthropic.com/economic-futures"},{"label":"Research","href":"https://www.anthropic.com/research"},{"label":"News","href":"https://www.anthropic.com/news"},{"label":"Trust center","href":"https://trust.anthropic.com/"},{"label":"Transparency","href":"https://www.anthropic.com/transparency"}]},{"header":"Help and security","items":[{"label":"Availability","href":"https://www.anthropic.com/supported-countries"},{"label":"Status","href":"https://status.anthropic.com/"},{"label":"Support center","href":"https://support.claude.com/"}]},{"header":"Learn","items":[{"label":"Courses","href":"https://academy.claude.com/"},{"label":"MCP connectors","href":"https://claude.com/partners/mcp"},{"label":"Customer stories","href":"https://www.claude.com/customers"},{"label":"Engineering blog","href":"https://www.anthropic.com/engineering"},{"label":"Events","href":"https://www.anthropic.com/events"},{"label":"Powered by Claude","href":"https://claude.com/partners/powered-by-claude"},{"label":"Service partners","href":"https://claude.com/partners/services"},{"label":"Startups program","href":"https://claude.com/programs/startups"}]},{"header":"Terms and policies","items":[{"label":"Privacy policy","href":"https://www.anthropic.com/legal/privacy"},{"label":"Disclosure policy","href":"https://www.anthropic.com/responsible-disclosure-policy"},{"label":"Usage policy","href":"https://www.anthropic.com/legal/aup"},{"label":"Commercial terms","href":"https://www.anthropic.com/legal/commercial-terms"},{"label":"Consumer terms","href":"https://www.anthropic.com/legal/consumer-terms"}]}]},"seo":{"metatags":{"canonical":"https://claude.com/docs"}},"fonts":{"family":"Anthropic Sans"},"integrations":{"telemetry":{"enabled":false}},"contextual":{"options":["claude","copy","view"],"display":"header"},"styling":{"latex":false},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"claude-ai","hasAudioNarration":false,"actualSubdomain":"claude-ai","customDomains":["claude.com"],"gitSource":{"type":"github","owner":"anthropics","repo":"claude-ai-docs","deployBranch":"main","contentDirectory":"","isPrivate":true,"mountPath":"","label":"","_id":"6b10cd2c9ffae5051c409c26"},"feedback":{"thumbs":true},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"REMOVE_BRANDING":{"status":"ENABLED"},"CONTEXTUAL_FEEDBACK":{"status":"ENABLED"},"CODE_SNIPPET_FEEDBACK":{"status":"ENABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b10e405b87587c32d7d02a3","clientVersion":"0.0.4428","searchFilterCounts":[{"language":"default","tag":"Claude Tag","count":78},{"language":"default","tag":"For administrators","count":65},{"language":"default","tag":"Claude on third-party platforms","count":47},{"language":"default","tag":"Claude for Government","count":47},{"language":"default","tag":"Build for Claude","count":37},{"language":"default","tag":"Set up Claude Tag","count":33},{"language":"default","tag":"Claude Science desktop app","count":31},{"language":"default","tag":"Customize Claude","count":24},{"language":"default","tag":"Connection guides","count":19},{"language":"default","tag":"Connectors","count":19}]},"assistantConfig":{"enableAskAiButton":false,"enableStarterQuestions":false,"enableAskAiSearchBar":true},"basePath":"/docs","hasChatPermissions":true,"hasWebMcpPermissions":true,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"rbac-expansion","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"control","enabled":true,"payload":{"type":"string","value":"control"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"starterQuestions":[],"googleFontsInlined":false},"customCss":[{"filePath":"style.css","href":"/docs/_mintlify/custom/claude-ai/46cea86db79edd29/style.css"}]}
+{"page":{"pagePath":"office-agents/outlook","slug":"/office-agents/outlook","pageMetadata":{"title":"Use Claude for Outlook","description":"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.","href":"/office-agents/outlook"},"description":{"compiledSource":"\"use strict\";\nconst {jsx: _jsx} = arguments[0];\nconst {useMDXComponents: _provideComponents} = arguments[0];\nfunction _createMdxContent(props) {\n const _components = {\n p: \"p\",\n ..._provideComponents(),\n ...props.components\n };\n return _jsx(_components.p, {\n children: \"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.\"\n });\n}\nfunction MDXContent(props = {}) {\n const {wrapper: MDXLayout} = {\n ..._provideComponents(),\n ...props.components\n };\n return MDXLayout ? _jsx(MDXLayout, {\n ...props,\n children: _jsx(_createMdxContent, {\n ...props\n })\n }) : _createMdxContent(props);\n}\nreturn {\n default: MDXContent\n};\n","frontmatter":{},"scope":{}},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{Fragment:_Fragment,jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,code:`code`,li:`li`,p:`p`,pre:`pre`,span:`span`,strong:`strong`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,..._provideComponents(),...props.components},{CodeBlock,Frame,Heading,Note,OptimizedImage,Step,Steps,Table,Warning}=_components;if(!CodeBlock)_missingMdxReference(`CodeBlock`,true);if(!Frame)_missingMdxReference(`Frame`,true);if(!Heading)_missingMdxReference(`Heading`,true);if(!Note)_missingMdxReference(`Note`,true);if(!OptimizedImage)_missingMdxReference(`OptimizedImage`,true);if(!Step)_missingMdxReference(`Step`,true);if(!Steps)_missingMdxReference(`Steps`,true);if(!Table)_missingMdxReference(`Table`,true);if(!Warning)_missingMdxReference(`Warning`,true);return _jsxs(_Fragment,{children:[_jsx(Warning,{children:_jsxs(_components.p,{children:[`After the September and October 2026 Microsoft 365 updates on Windows, some\nusers are missing their chat history and uploaded skills in the Claude add-in.\nAnthropic is working with Microsoft to solve this issue. In the meantime, see\n`,_jsx(_components.a,{href:`/office-agents/data-storage#chat-history-and-skills-missing-after-a-microsoft-365-update-on-windows`,children:`what you and your IT team can do`}),`.`]})}),`\n`,_jsx(_components.p,{children:`Claude for Outlook is an add-in that brings Claude into your Outlook inbox\nand calendar. It is built for professionals whose work runs through email,\nincluding private equity and investment banking associates managing deal\nflow, in-house legal teams running counterparty negotiations, and\nconsultants tracking multiple client threads.`}),`\n`,_jsx(Note,{children:_jsxs(_components.p,{children:[`Claude for Outlook is generally available to Pro, Max, Team,\nand Enterprise plans.\nIt is not available on the Free plan. If you connect through a\n`,_jsx(_components.a,{href:`#connect-through-a-third-party-platform`,children:`third-party platform`}),`, you can use\nthe add-in without a Claude account.`]})}),`\n`,_jsx(Heading,{level:`2`,id:`what-you-can-do`,children:`What you can do`}),`\n`,_jsx(_components.p,{children:`With Claude for Outlook, you can:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`Triage your unread inbox into what needs you, what Claude can handle,\nand what is noise.`}),`\n`,_jsx(_components.li,{children:`Draft replies, reply-alls, and forwards, in your voice if you let Claude\nlearn it, landed unsent in Outlook’s compose pane.`}),`\n`,_jsx(_components.li,{children:`Summarize long threads into decisions made, open items, and who owes\nwhat, with per-email citations.`}),`\n`,_jsxs(_components.li,{children:[`Read `,_jsx(_components.code,{children:`.docx`}),` and `,_jsx(_components.code,{children:`.xlsx`}),` attachments inline without opening them.`]}),`\n`,_jsx(_components.li,{children:`Find meeting times across attendees and draft invites into Outlook’s\nnative appointment form.`}),`\n`,_jsx(_components.li,{children:`Prep for your next meeting with a one-page brief of recent threads and\nattached documents.`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`get-started-with-claude-for-outlook`,children:`Get started with Claude for Outlook`}),`\n`,_jsx(Heading,{level:`3`,id:`supported-versions`,children:`Supported versions`}),`\n`,_jsx(_components.p,{children:`Claude for Outlook runs on the following Outlook clients.`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`Outlook on the web`}),`\n`,_jsx(_components.li,{children:`Outlook on Windows, both new Outlook and classic Outlook, with a\nMicrosoft 365 subscription`}),`\n`,_jsx(_components.li,{children:`Outlook on Mac with a Microsoft 365 subscription`}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`In Outlook on the web with Chrome or Microsoft Edge at version 137 or\nearlier, Claude may not be able to search your mailbox, read attachments, or\nchange a draft you have open. The same applies to Outlook on Windows when the\nMicrosoft Edge WebView2 Runtime, which Outlook uses to show add-ins, is at\nversion 137 or earlier. See\n`,_jsx(_components.a,{href:`#claude-cannot-search-read-attachments-or-change-an-open-draft`,children:`Claude cannot search, read attachments, or change an open draft`}),`.`]}),`\n`,_jsx(_components.p,{children:`The following are not supported: Outlook 2016 and 2019 perpetual or\nvolume-licensed editions, Outlook on iOS, Outlook on Android, and\nmailboxes hosted on Exchange on-premises. Exchange Online through\nMicrosoft 365 is required.\nShared mailboxes and mailboxes you open as a delegate are also not\nsupported. Claude for Outlook searches, triages, and moves mail only in\nyour own mailbox.`}),`\n`,_jsx(_components.p,{children:`Gmail, Yahoo, iCloud, IMAP, and POP accounts added to Outlook are not\nsupported. Microsoft states that Outlook on Windows does not support add-ins\non these accounts.`}),`\n`,_jsx(_components.p,{children:`Anthropic has not tested Claude for Outlook with Outlook 2021 or 2024\nperpetual or volume-licensed editions, including Office LTSC. Microsoft\nended support for Office 2021 and Office LTSC 2021 on October 13, 2026.`}),`\n`,_jsx(Heading,{level:`3`,id:`install-for-yourself`,children:`Install for yourself`}),`\n`,_jsxs(Steps,{children:[_jsx(Step,{title:`Open the marketplace listing`,children:_jsxs(_components.p,{children:[`Go to the `,_jsx(_components.a,{href:`https://marketplace.microsoft.com/en-us/product/office/WA200010724?tab=Overview`,children:`Claude for Outlook listing on Microsoft AppSource`}),`.`]})}),_jsx(Step,{title:`Install the add-in`,children:_jsx(_components.p,{children:`Select “Get it now” to install.`})}),_jsx(Step,{title:`Open Claude in Outlook`,children:_jsx(_components.p,{children:`Open Outlook, then open or select an email. Select the Claude button\nand sign in with your Claude account.`})})]}),`\n`,_jsx(_components.p,{children:`The add-in may not appear right away in desktop Outlook. If you do not see\nthe Claude button, restart Outlook.`}),`\n`,_jsx(_components.p,{children:`The button is labeled Claude, and each Outlook client puts it in a\ndifferent place.`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Outlook on the web and new Outlook on Windows`}),`: open or select a\nmessage, select Apps on its action bar or More apps on the ribbon, then\nselect Claude. To keep Claude on the ribbon and the action bar, select\nMore apps on the ribbon, right-click Claude, and select Pin.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Classic Outlook on Windows`}),`: set the Reading Pane to Right or Bottom\nin the View tab, because Microsoft states that add-ins are unavailable\notherwise. Select a message, then select Claude on the Home tab of the\nribbon. If Claude is not there, select All Apps on the ribbon, then\nselect Claude. With the Simplified Ribbon, All Apps is behind the\nellipsis button. If the message is open in its own window, look on the\nribbon of that window.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Outlook on Mac`}),`: set the Reading Pane to Right or Below in the View\nmenu, because Microsoft states that add-ins are unavailable otherwise.\nSelect a message, then select Claude on the toolbar. If Claude is not\nthere, select the ellipsis button on the toolbar, then select Claude.`]}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`Your organization’s Microsoft 365 administrator may need to let you install\nstore add-ins, or deploy Claude for Outlook for you. Features that\nlook beyond the open email, such as triage, search, and free/busy lookups,\nalso need a one-time approval to read your mailbox, which in some\norganizations only an administrator can give. See\n`,_jsx(_components.a,{href:`#troubleshoot-installation-and-setup`,children:`Troubleshoot installation and setup`}),`.`]}),`\n`,_jsx(Heading,{level:`3`,id:`remove-the-add-in`,children:`Remove the add-in`}),`\n`,_jsx(_components.p,{children:`Where you remove Claude for Outlook depends on your Outlook client.`}),`\n`,_jsxs(_components.p,{children:[`In Outlook on the web and Outlook on Windows, select More Apps on the\nnavigation bar or All Apps on the ribbon, then Add apps. On the Apps page,\nselect Manage your apps, find Claude, and select More options, then\nRemove. Microsoft’s\n`,_jsx(_components.a,{href:`https://support.microsoft.com/en-us/office/use-add-ins-in-outlook-1ee261f9-49bf-4ba6-b3e2-2ba7bcab64c8`,children:`Use add-ins in Outlook`}),`\npage gives these steps for new Outlook. In classic Outlook, the button after\nAll Apps is Add Apps or Get Add-ins, depending on your version or account\ntype. Get Add-ins opens the Add-Ins for Outlook dialog instead of the Apps\npage, so remove Claude there.`]}),`\n`,_jsxs(_components.p,{children:[`In Outlook on Mac, open the\n`,_jsx(_components.a,{href:`https://aka.ms/olksideload`,children:`Add-Ins for Outlook dialog`}),` in a browser and\nremove Claude there.`]}),`\n`,_jsx(_components.p,{children:`If there is no option to remove it, your administrator manages the add-in.\nAsk them to remove it.`}),`\n`,_jsx(Heading,{level:`3`,id:`deploy-to-your-organization`,children:`Deploy to your organization`}),`\n`,_jsx(_components.p,{children:`Organization admins can deploy Claude for Outlook through the Microsoft\n365 Admin Center.`}),`\n`,_jsxs(Steps,{children:[_jsx(Step,{title:`Open Integrated apps`,children:_jsxs(_components.p,{children:[`In the `,_jsx(_components.a,{href:`https://admin.microsoft.com`,children:`Microsoft 365 Admin Center`}),`, go\nto Settings, then Integrated apps.`]})}),_jsx(Step,{title:`Find the add-in`,children:_jsx(_components.p,{children:`Search for “Claude for Outlook” in Microsoft AppSource.`})}),_jsx(Step,{title:`Deploy`,children:_jsxs(_components.p,{children:[`Deploy the add-in to your organization or to specific people. See\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-deployment-of-add-ins`,children:`Microsoft’s deployment guide`}),`\nfor assignment options.`]})}),_jsx(Step,{title:`Grant Microsoft Graph consent`,children:_jsxs(_components.p,{children:[`Complete the `,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Microsoft Graph admin consent`}),`\nstep below so users are not prompted individually.`]})})]}),`\n`,_jsx(Note,{children:_jsxs(_components.p,{children:[`If your organization uses Microsoft Entra Privileged Identity\nManagement (PIM) for admin roles, the Integrated apps page does not\nrecognize roles activated through PIM, so deployment fails. This is a\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/office/dev/add-ins/resources/resources-office-add-in-known-issues`,children:`known Microsoft issue`}),`,\ntracking ID 11126536. To work around it, deploy from an admin account\nwith the required role assigned as permanently active rather than\nPIM-eligible. See\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/cannot-deploy-add-in-integrated-apps-menu`,children:`Microsoft’s troubleshooting guidance`}),`.\nIndividual users can still\n`,_jsx(_components.a,{href:`#install-for-yourself`,children:`install the add-in themselves`}),`.`]})}),`\n`,_jsxs(_components.p,{children:[`After installation, team members open Outlook, open any email, select the\nClaude button, and sign in with their Claude credentials. See\n`,_jsx(_components.a,{href:`#install-for-yourself`,children:`Install for yourself`}),` for where each Outlook client\nputs the button. Pinning the task pane keeps it open as you move between\nmessages.`]}),`\n`,_jsxs(_components.p,{children:[`You do not need to turn on the setting that lets users access the Office\nStore, which Microsoft now calls Microsoft Marketplace, to deploy Claude for\nOutlook.\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-addins-in-the-admin-center`,children:`Microsoft states`}),`\nthat the setting does not apply to Outlook add-ins. If the add-in does not\nappear for people 72 hours after you deploy it from the store, deploy it\nfrom the manifest file instead, as described in\n`,_jsx(_components.a,{href:`#install-from-a-manifest-file`,children:`Install from a manifest file`}),`.`]}),`\n`,_jsxs(_components.p,{children:[`People who install the add-in for themselves need the\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/add-ins-for-outlook/specify-who-can-install-and-manage-add-ins`,children:`My Marketplace Apps user role`}),`\nin Exchange Online. Microsoft enables that role for everyone by default, so\ncheck whether your organization removed it.`]}),`\n`,_jsx(Heading,{level:`3`,id:`install-from-a-manifest-file`,children:`Install from a manifest file`}),`\n`,_jsx(_components.p,{children:`If deploying from the store does not work for your organization, an IT\nadministrator can deploy the add-in by uploading its manifest file directly.`}),`\n`,_jsxs(Steps,{children:[_jsx(Step,{title:`Download the manifest`,children:_jsxs(_components.p,{children:[`Download the\n`,_jsx(_components.a,{href:`https://pivot.claude.ai/manifest-outlook.xml`,children:`Claude for Outlook manifest`}),`\nand save it to a secure location.`]})}),_jsx(Step,{title:`Open Integrated apps`,children:_jsxs(_components.p,{children:[`In the `,_jsx(_components.a,{href:`https://admin.microsoft.com`,children:`Microsoft 365 Admin Center`}),`, go\nto Settings, then Integrated apps.`]})}),_jsx(Step,{title:`Upload the add-in`,children:_jsx(_components.p,{children:`Select Upload custom apps, then Office Add-in. Choose the option to\nupload a manifest file from your device, select the file you downloaded,\nand upload it.`})}),_jsx(Step,{title:`Assign people`,children:_jsx(_components.p,{children:`Choose your deployment scope: the entire organization, specific\npeople, specific groups, or just yourself for testing.`})}),_jsx(Step,{title:`Deploy`,children:_jsx(_components.p,{children:`Review the settings and select Finish deployment. The add-in can take\nup to 72 hours to appear for everyone, and people may need to restart\nOutlook to see it.`})}),_jsx(Step,{title:`Grant Microsoft Graph consent`,children:_jsxs(_components.p,{children:[`Complete the `,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Microsoft Graph admin consent`}),`\nstep below.`]})})]}),`\n`,_jsx(Heading,{level:`3`,id:`troubleshoot-installation-and-setup`,children:`Troubleshoot installation and setup`}),`\n`,_jsx(_components.p,{children:`Find your symptom below.`}),`\n`,_jsx(Heading,{level:`4`,id:`the-claude-button-is-missing-after-you-install`,children:`The Claude button is missing after you install`}),`\n`,_jsxs(_components.p,{children:[`Open or select a message first, then look where your Outlook client puts\nthe button. `,_jsx(_components.a,{href:`#install-for-yourself`,children:`Install for yourself`}),` lists the place\nfor each client. The add-in may not appear right away in desktop Outlook,\nso restart Outlook if you still do not see the button.`]}),`\n`,_jsx(Heading,{level:`4`,id:`”get-it-now”-does-nothing-or-returns-to-the-same-page`,children:`”Get it now” does nothing or returns to the same page`}),`\n`,_jsx(_components.p,{children:`Add-ins are installed on a mailbox, not on a device. Sign in to the listing\npage with the same Microsoft account that you use in Outlook, then select\n“Get it now” again.`}),`\n`,_jsxs(_components.p,{children:[`If the install still does not complete, your organization may restrict who\ncan install Outlook add-ins. In Exchange Online, the\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/add-ins-for-outlook/specify-who-can-install-and-manage-add-ins`,children:`My Marketplace Apps user role`}),`\ncontrols whether people can install add-ins from the store for themselves.\nAsk your Microsoft 365 administrator to assign you that role or to\n`,_jsx(_components.a,{href:`#deploy-to-your-organization`,children:`deploy Claude for Outlook to your organization`}),`.`]}),`\n`,_jsx(Heading,{level:`4`,id:`you-use-a-gmail-yahoo-icloud-imap-or-pop-account-in-outlook`,children:`You use a Gmail, Yahoo, iCloud, IMAP, or POP account in Outlook`}),`\n`,_jsxs(_components.p,{children:[`These accounts are not supported. Claude for Outlook needs a mailbox on\nExchange Online, as described in `,_jsx(_components.a,{href:`#supported-versions`,children:`Supported versions`}),`.`]}),`\n`,_jsx(Heading,{level:`4`,id:`you-use-a-free-claude-account`,children:`You use a Free Claude account`}),`\n`,_jsx(_components.p,{children:`Claude for Outlook is not available on the Free plan. You can install the\nadd-in, but you cannot finish signing in. After you select “Connect” on the\npage that opens in your browser, it says which plans include the add-in and\nlinks to the upgrade page. The Claude pane keeps showing your sign-in code\nuntil it expires.`}),`\n`,_jsx(_components.p,{children:`To use Claude for Outlook, upgrade your plan. Then sign in again from the\nClaude pane: select “Start over” if the code expired, “Continue in browser” if\nyour code still shows, or “Log in”.`}),`\n`,_jsx(_components.p,{children:`If you also belong to an organization on a Team or Enterprise plan, you do\nnot need to upgrade. On the page in your browser, select “Try a different\naccount”, choose that organization, and select “Connect” again.`}),`\n`,_jsx(Heading,{level:`4`,id:`mailbox-features-are-unavailable`,children:`Mailbox features are unavailable`}),`\n`,_jsxs(_components.p,{children:[`Features that look beyond the open email, such as triage, search, and\nfree/busy lookups, need a one-time approval to read your mailbox. If the\nsetup screen says “Your admin needs to approve access”, select “Copy link\nfor your admin” and send the link to your Microsoft 365 administrator.\nAfter they approve, select “I’ve been approved”. See\n`,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Grant Microsoft Graph consent`}),` for what\nthe administrator does.`]}),`\n`,_jsx(_components.p,{children:`If the setup screen says “Your admin needs to grant you access”, your\norganization requires each person to be assigned to Claude, and you are not\nassigned yet. Select “Copy request for your admin” and send the text to your\nMicrosoft 365 administrator. After they assign you, select “I’ve been\nassigned”.`}),`\n`,_jsx(_components.p,{children:`You do not have to wait for your administrator. Select “Continue without\nmailbox access” to use Claude on the email you have open. The other features\nstay off until your administrator acts.`}),`\n`,_jsx(_components.p,{children:`If you already continued, select the warning button in the row with the +\nbutton at the message box. It offers the same link or request for your\nadministrator, and Retry for after they act.`}),`\n`,_jsx(_components.p,{children:`If the setup screen says “This Outlook client doesn’t support Microsoft\nGraph sign-in”, approval will not help, because this Outlook client cannot\nuse triage, search, or free/busy lookups. Unless your organization requires a\nsensitivity label check, reading and drafting on the open email still work,\nso select “Continue without mailbox access” to keep going.\nTo use those features, update Outlook to a current Microsoft 365\nsubscription version, or use Outlook on the web.`}),`\n`,_jsx(_components.p,{children:`If a screen titled “Can’t check this email’s label” says “This Outlook client\ndoesn’t support Microsoft Graph sign-in”, your organization requires a\nsensitivity label check that this client cannot run. That screen has no\n“Continue without mailbox access” option, and Try again will not help. To use\nClaude on that email, update Outlook or use Outlook on the web.`}),`\n`,_jsxs(_components.p,{children:[`If access is already approved and Claude also cannot read attachments or\nchange a draft you have open, see\n`,_jsx(_components.a,{href:`#claude-cannot-search-read-attachments-or-change-an-open-draft`,children:`Claude cannot search, read attachments, or change an open draft`}),`.`]}),`\n`,_jsx(Heading,{level:`4`,id:`the-setup-screen-says-“couldn’t-connect-to-microsoft-graph”`,children:`The setup screen says “Couldn’t connect to Microsoft Graph”`}),`\n`,_jsxs(_components.p,{children:[`This message can mean that access to your mailbox has not been approved\nyet, or that sign-in failed for another reason. Select Retry, and complete\nthe Microsoft sign-in if a window opens. If the window says “Need admin\napproval”, your Microsoft 365 administrator needs to approve access for your\norganization, as described in\n`,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Grant Microsoft Graph consent`}),`. If the\nscreen changes to “Your admin needs to approve access” or “Your admin needs\nto grant you access”, follow\n`,_jsx(_components.a,{href:`#mailbox-features-are-unavailable`,children:`Mailbox features are unavailable`}),`.`]}),`\n`,_jsxs(_components.p,{children:[`If it still fails, ask your Microsoft 365 administrator whether they have\ncompleted `,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Microsoft Graph consent`}),`. If the\nscreen shows “Copy error for support”, send them the copied text. If it shows\n“Copy link for your admin”, send them the link. To use Claude in the meantime,\nselect “Continue without mailbox access”. Triage, search, and free/busy lookups\nstay off until the connection works.`]}),`\n`,_jsx(Heading,{level:`4`,id:`the-setup-screen-says-“connect-your-mailbox”`,children:`The setup screen says “Connect your mailbox”`}),`\n`,_jsxs(_components.p,{children:[`Claude uses your mailbox for search, triage, and calendar, and has not\nconnected to it yet. Select “Connect mailbox” and follow the steps from\nMicrosoft. If Microsoft says an admin must approve, select “Copy link for your\nadmin” and send the link to your Microsoft 365 administrator. See\n`,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Grant Microsoft Graph consent`}),` for what the\nadministrator does.`]}),`\n`,_jsx(_components.p,{children:`To use Claude in the meantime, select “Continue without mailbox access”.\nTriage, search, and free/busy lookups stay off until the connection works.\nTo connect later, select the warning button in the row with the + button at\nthe message box. It offers “Connect” and “Copy link”.`}),`\n`,_jsx(Heading,{level:`4`,id:`the-claude-pane-is-blank-or-does-not-load`,children:`The Claude pane is blank or does not load`}),`\n`,_jsxs(_components.p,{children:[`If the pane shows “Claude couldn’t load Office’s add-in library”, your\nnetwork may be blocking `,_jsx(_components.code,{children:`appsforoffice.microsoft.com`}),`. Ask your IT\nadministrator to allow that address, then reopen the pane.`]}),`\n`,_jsxs(_components.p,{children:[`If the pane stays blank, check that your Outlook is one of the\n`,_jsx(_components.a,{href:`#supported-versions`,children:`supported versions`}),`. Outlook 2016 and 2019 perpetual\nor volume-licensed editions can run add-ins in an older browser engine, and\nthe Claude pane may stay blank there. Update to a current Microsoft 365\nsubscription version of Outlook, or use Outlook on the web.`]}),`\n`,_jsx(Heading,{level:`4`,id:`claude-cannot-search-read-attachments-or-change-an-open-draft`,children:`Claude cannot search, read attachments, or change an open draft`}),`\n`,_jsxs(_components.p,{children:[`If only features that look beyond the open email, such as triage, search,\nand free/busy lookups, do not work, mailbox access may not be approved yet.\nSee `,_jsx(_components.a,{href:`#mailbox-features-are-unavailable`,children:`Mailbox features are unavailable`}),`.`]}),`\n`,_jsx(_components.p,{children:`If Claude also cannot read attachments on the open email or change a draft\nyou have open, check the causes below.`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`An older version of Chrome or Microsoft Edge in Outlook on the web`}),`:\nat version 137 or earlier, these features may not work. Update the browser\nto the latest version, then restart it. If you cannot update it, ask your\nIT administrator.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`An older WebView2 Runtime in Outlook on Windows`}),`: Outlook on Windows\nshows add-ins in the Microsoft Edge WebView2 Runtime, and at version 137\nor earlier these features may not work. The runtime updates itself by\ndefault, separately from Outlook and Microsoft 365 updates. If it is out\nof date, your organization may manage its updates. Ask your IT\nadministrator to update it to the latest version, then restart Outlook.\nSee\n`,_jsx(_components.a,{href:`https://learn.microsoft.com/en-us/deployoffice/webview2-install`,children:`Microsoft’s guidance on WebView2 and Microsoft 365 Apps`}),`.`]}),`\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`A content blocker`}),`: some content blockers, such as ad blockers, have\nthe same effect, even in a current browser. Turn off the content blocker,\nthen reload the page or restart Outlook, and try again.`]}),`\n`]}),`\n`,_jsx(Heading,{level:`4`,id:`outlook-shows-“claude-is-unavailable-for-this-email”-or-“can’t-check-this-email’s-label”`,children:`Outlook shows “Claude is unavailable for this email” or “Can’t check this email’s label”`}),`\n`,_jsxs(_components.p,{children:[`Your organization blocks sensitivity labels, and the email has a blocked\nlabel or Claude could not check its label. See\n`,_jsx(_components.a,{href:`/office-agents/sensitivity-labels`,children:`Block documents and email by sensitivity label`}),`.`]}),`\n`,_jsx(Heading,{level:`4`,id:`messages-fail-or-the-model-menu-is-missing-on-a-third-party-platform`,children:`Messages fail or the model menu is missing on a third-party platform`}),`\n`,_jsxs(_components.p,{children:[`On a third-party platform, Outlook supports fewer models than Excel,\nPowerPoint, and Word. See\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms#outlook-messages-fail-or-the-model-menu-is-missing`,children:`Outlook messages fail or the model menu is missing`}),`.`]}),`\n`,_jsx(Heading,{level:`3`,id:`grant-microsoft-graph-consent`,children:`Grant Microsoft Graph consent`}),`\n`,_jsx(_components.p,{children:`Claude for Outlook reads mail and calendar data through Microsoft Graph.\nThis needs a one-time grant for your whole tenant, separate from the\nIntegrated apps deployment. A Global Administrator or a Cloud Application\nAdministrator can give it.`}),`\n`,_jsx(_components.p,{children:`If your organization blocks sensitivity labels, people see “Can’t check this\nemail’s label” on received email until consent is granted.`}),`\n`,_jsx(_components.p,{children:`Have one of these administrators open the following admin consent link in a\nbrowser where they are signed in to your Microsoft 365 tenant.`}),`\n`,_jsx(CodeBlock,{numberOfLines:`2`,language:`text`,children:_jsx(_components.pre,{className:`shiki shiki-themes github-light-default dark-plus`,style:{backgroundColor:`#ffffff`,\"--shiki-dark-bg\":`#0B0C0E`,color:`#1f2328`,\"--shiki-dark\":`#D4D4D4`},language:`text`,children:_jsxs(_components.code,{language:`text`,numberOfLines:`2`,children:[_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{children:`https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=c2995f31-11e7-4882-b7a7-ef9def0a0266\u0026scope=https://graph.microsoft.com/Mail.ReadWrite%20https://graph.microsoft.com/Calendars.Read%20https://graph.microsoft.com/User.Read%20offline_access\u0026redirect_uri=https://pivot.claude.ai/auth/callback`})}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{})})]})})}),`\n`,_jsxs(_components.p,{children:[`The administrator sees a Microsoft permissions screen listing\n`,_jsx(_components.code,{children:`Mail.ReadWrite`}),`, `,_jsx(_components.code,{children:`Calendars.Read`}),`, `,_jsx(_components.code,{children:`User.Read`}),`, and `,_jsx(_components.code,{children:`offline_access`}),`.\nAfter they select Accept, all users in the organization\ncan use Claude for Outlook without additional Microsoft prompts. The grant\ntakes effect immediately. Only the add-in rollout itself can take up to 72\nhours.`]}),`\n`,_jsx(_components.p,{children:`If this step is skipped, people may see “Connect your mailbox”, “Your admin\nneeds to approve access”, or “Couldn’t connect to Microsoft Graph” on the\nClaude setup screen.\nIf they try again from there, Microsoft may show its own “Need admin\napproval” window.`}),`\n`,_jsxs(_components.p,{children:[`The redirect to `,_jsx(_components.code,{children:`pivot.claude.ai`}),` after consent carries only the consent\noutcome, never a token or authorization code. See\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms#why-sign-in-redirects-through-pivot-claude-ai`,children:`Why sign-in redirects through pivot.claude.ai`}),`\nfor what each redirect carries and how to verify it in a network capture.`]}),`\n`,_jsx(Heading,{level:`4`,id:`use-your-own-entra-app-instead`,children:`Use your own Entra app instead`}),`\n`,_jsx(_components.p,{children:`If your organization’s policy does not permit consenting to a third-party\nmulti-tenant application, register a single-tenant application in the\nMicrosoft Entra admin center and have the add-in use it instead. The data\nflow is identical; the Graph token stays in the user’s Outlook client\neither way. The difference is that approval and Conditional Access policy\nlive entirely under an application your organization owns.`}),`\n`,_jsxs(Steps,{children:[_jsx(Step,{title:`Register the application`,children:_jsx(_components.p,{children:`In the Entra admin center, go to App registrations and create a new\nregistration. Choose “Accounts in this organizational directory only”.`})}),_jsx(Step,{title:`Configure authentication`,children:_jsxs(_components.p,{children:[`Under Authentication, add a Single-page application platform with\nredirect URI `,_jsx(_components.code,{children:`brk-multihub://pivot.claude.ai`}),`. In Advanced settings,\nset “Allow public client flows” to Yes.`]})}),_jsx(Step,{title:`Add Graph permissions`,children:_jsxs(_components.p,{children:[`Under API permissions, add the Microsoft Graph delegated permissions\n`,_jsx(_components.code,{children:`Mail.ReadWrite`}),`, `,_jsx(_components.code,{children:`Calendars.Read`}),`, `,_jsx(_components.code,{children:`User.Read`}),`, and `,_jsx(_components.code,{children:`offline_access`}),`.\nSelect “Grant admin consent” for your tenant.`]})}),_jsx(Step,{title:`Add the client ID to the manifest`,children:_jsxs(_components.p,{children:[`Copy the application’s client ID from the Overview page. Download the\nmanifest from the\n`,_jsx(_components.a,{href:`#install-from-a-manifest-file`,children:`Install from a manifest file`}),` section\nand open it in a text editor. Search for `,_jsx(_components.code,{children:`https://pivot.claude.ai/?m=`}),`.\nAt the end of every URL that starts this way, inside the quotation\nmarks, add `,_jsx(_components.code,{children:`\u0026amp;graph_client_id=YOUR_CLIENT_ID`}),`. Lines that refer to a\nURL by `,_jsx(_components.code,{children:`resid`}),` need no change, and neither do the icon or support\nURLs. Save the file, then upload and deploy it as that section\ndescribes.`]})})]}),`\n`,_jsxs(_components.p,{children:[`The following example shows one edited line. The version number in your\nfile can differ. Type `,_jsx(_components.code,{children:`\u0026amp;`}),` exactly as shown: an XML file cannot contain\n`,_jsx(_components.code,{children:`\u0026`}),` on its own.`]}),`\n`,_jsx(CodeBlock,{filename:``,numberOfLines:`1`,language:`xml`,children:_jsx(_components.pre,{className:`shiki shiki-themes github-light-default dark-plus`,style:{backgroundColor:`#ffffff`,\"--shiki-dark-bg\":`#0B0C0E`,color:`#1f2328`,\"--shiki-dark\":`#D4D4D4`},language:`xml`,children:_jsxs(_components.code,{language:`xml`,numberOfLines:`1`,children:[_jsxs(_components.span,{className:`line`,children:[_jsx(_components.span,{style:{color:`#1F2328`,\"--shiki-dark\":`#808080`},children:`\u003c`}),_jsx(_components.span,{style:{color:`#116329`,\"--shiki-dark\":`#569CD6`},children:`bt:Url`}),_jsx(_components.span,{style:{color:`#0550AE`,\"--shiki-dark\":`#9CDCFE`},children:` id`}),_jsx(_components.span,{style:{color:`#1F2328`,\"--shiki-dark\":`#D4D4D4`},children:`=`}),_jsx(_components.span,{style:{color:`#0A3069`,\"--shiki-dark\":`#CE9178`},children:`\"Taskpane.Url\"`}),_jsx(_components.span,{style:{color:`#0550AE`,\"--shiki-dark\":`#9CDCFE`},children:` DefaultValue`}),_jsx(_components.span,{style:{color:`#1F2328`,\"--shiki-dark\":`#D4D4D4`},children:`=`}),_jsx(_components.span,{style:{color:`#0A3069`,\"--shiki-dark\":`#CE9178`},children:`\"https://pivot.claude.ai/?m=outlook-1.0.0.5`}),_jsx(_components.span,{style:{color:`#CF222E`,\"--shiki-dark\":`#569CD6`},children:`\u0026amp;`}),_jsx(_components.span,{style:{color:`#0A3069`,\"--shiki-dark\":`#CE9178`},children:`graph_client_id=YOUR_CLIENT_ID\"`}),_jsx(_components.span,{style:{color:`#1F2328`,\"--shiki-dark\":`#808080`},children:`/>`})]}),`\n`]})})}),`\n`,_jsx(_components.p,{children:`With this option, skip the admin consent link entirely. Users do not see a\nMicrosoft permissions prompt because your tenant has already consented to\nyour own application.`}),`\n`,_jsxs(_components.p,{children:[`If you deploy through a third-party platform and generate your manifests\nwith the `,_jsx(_components.a,{href:`/office-agents/third-party-platforms#run-the-setup-wizard`,children:`setup wizard`}),`,\nprovide the client ID to the wizard as `,_jsx(_components.code,{children:`graph_client_id`}),` instead of\nediting the file. See\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms#deploy-to-outlook`,children:`Deploy to Outlook`}),`.`]}),`\n`,_jsx(Heading,{level:`3`,id:`deploy-in-a-us-government-or-national-cloud`,children:`Deploy in a US Government or national cloud`}),`\n`,_jsxs(_components.p,{children:[`If your Microsoft 365 tenant is in GCC High, DoD, or 21Vianet, register\nyour own Entra application with `,_jsx(_components.code,{children:`graph_client_id`}),` as described above\n(Anthropic’s multi-tenant application exists only in the global cloud)\nand set `,_jsx(_components.code,{children:`graph_cloud`}),` to the matching value:`]}),`\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_components.th,{children:`Tenant`}),_jsx(_components.th,{children:_jsx(_components.code,{children:`graph_cloud`})})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Commercial or GCC`}),_jsxs(_components.td,{children:[_jsx(_components.code,{children:`global`}),` (default; may be omitted)`]})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`GCC High`}),_jsx(_components.td,{children:_jsx(_components.code,{children:`us-gov-high`})})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`DoD`}),_jsx(_components.td,{children:_jsx(_components.code,{children:`us-gov-dod`})})]}),_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`21Vianet (China)`}),_jsx(_components.td,{children:_jsx(_components.code,{children:`china`})})]})]})]}),`\n`,_jsxs(_components.p,{children:[`For a DoD tenant, every URL in the manifest that starts with\n`,_jsx(_components.code,{children:`https://pivot.claude.ai/?m=`}),` ends with:`]}),`\n`,_jsx(CodeBlock,{numberOfLines:`2`,language:`text`,children:_jsx(_components.pre,{className:`shiki shiki-themes github-light-default dark-plus`,style:{backgroundColor:`#ffffff`,\"--shiki-dark-bg\":`#0B0C0E`,color:`#1f2328`,\"--shiki-dark\":`#D4D4D4`},language:`text`,children:_jsxs(_components.code,{language:`text`,numberOfLines:`2`,children:[_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{children:`\u0026amp;graph_client_id=YOUR_CLIENT_ID\u0026amp;graph_cloud=us-gov-dod`})}),`\n`,_jsx(_components.span,{className:`line`,children:_jsx(_components.span,{})})]})})}),`\n`,_jsxs(_components.p,{children:[`For GCC High and 21Vianet tenants, `,_jsx(_components.code,{children:`graph_cloud`}),` may be omitted: the\nadd-in detects those clouds at sign-in from the authority host Outlook\nreports. Setting it explicitly is still recommended when your compliance\nprogram requires the endpoints to be fixed in the reviewed manifest\nrather than derived at runtime. DoD tenants share an authority host with\nGCC High, so `,_jsx(_components.code,{children:`graph_cloud=us-gov-dod`}),` is always required for DoD.`]}),`\n`,_jsx(Heading,{level:`3`,id:`connect-through-a-third-party-platform`,children:`Connect through a third-party platform`}),`\n`,_jsx(_components.p,{children:`If your organization routes API traffic through an internal LLM gateway,\nAmazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry, you can use\nthe add-in without Claude accounts. This is the same gateway pattern used\nby Claude Code.`}),`\n`,_jsxs(_components.p,{children:[`For setup instructions and gateway requirements, see\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms`,children:`Use Claude for M365 with third-party platforms`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`triage-your-inbox`,children:`Triage your inbox`}),`\n`,_jsx(_components.p,{children:`Ask Claude what needs your attention. Claude reads your unread mail and\nattachments and sorts them into three groups: action items for you, items\nClaude can handle for your review, and noise you can archive in one\nselection. Each action item carries a one-line reason. Items Claude can\nhandle, such as short acknowledgments, come with an action Claude proposes,\nand Claude drafts the replies when you say so.`}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“What needs me?”`}),`\n`,_jsx(_components.li,{children:`“Draft replies for everything you can handle”`}),`\n`,_jsx(_components.li,{children:`“Archive all the calendar responses and newsletters”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`draft-replies-in-your-voice`,children:`Draft replies in your voice`}),`\n`,_jsx(_components.p,{children:`Tell Claude what you want to say. It drafts the reply into Outlook’s\nnative compose pane, unsent. If you say yes when Claude asks during setup,\nor select “Learn my writing style” under Writing style in Settings and\nconfirm, Claude reads your recent sent mail once and writes a style guide, so\nthe draft matches your sentence length and formality register. Claude does\nnot read your sent mail to write the guide at any other time. It can still\nread sent messages for other tasks, such as drafting a reply. To update the\nguide, select the button again, edit it in Settings, or tell Claude in chat how\ndrafts should sound. Claude shows you the change to the guide in a card and\nsaves it only if you allow it. Claude suggests such changes while “Let Claude\nsuggest improvements” is on under Instructions in Settings. To delete the style\nguide, Claude’s\nscratchpad, and what Claude learned from your edits on this device, select\n“Delete what Claude\nhas learned about my writing” under Writing style in Settings. Claude usually\nends a draft with your sign-off from the guide, or, with no guide or one that\ndoesn’t say, a short closing and your first name, even if Outlook adds your\nsignature below it. If the guide says you don’t sign off, Claude adds none. To\nchange how drafts end, tell Claude.\nClaude chooses reply versus reply-all deliberately and warns before adding\nanyone who was not on the thread.`}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“Reply to this and agree to the extension, push back on the fee”`}),`\n`,_jsx(_components.li,{children:`“Reply-all thanking everyone and confirming Thursday works”`}),`\n`,_jsx(_components.li,{children:`“Forward this to Dana with a two-line summary”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`summarize-long-threads`,children:`Summarize long threads`}),`\n`,_jsx(_components.p,{children:`Claude reads the entire conversation, including every reply and forward,\nand tells you what has been decided, what is still open, and who owes\nwhat. Every claim cites the specific email it came from. Selecting a\ncitation opens that message in Outlook.`}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“What’s been decided and what’s still open?”`}),`\n`,_jsx(_components.li,{children:`“Who owes what on this thread?”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`read-attachments-inline`,children:`Read attachments inline`}),`\n`,_jsxs(_components.p,{children:[`Claude reads `,_jsx(_components.code,{children:`.docx`}),` and `,_jsx(_components.code,{children:`.xlsx`}),` attachments on the open email without\nyou opening them. For `,_jsx(_components.code,{children:`.pptx`}),` attachments, open the deck in PowerPoint\nwith the thread loaded as context using\n`,_jsx(_components.a,{href:`/office-agents/work-across-apps`,children:`Work across M365 apps`}),`. PDF attachments\nare not currently read inline; save the file and upload it through the\nsidebar instead.`]}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“Summarize the attached memo”`}),`\n`,_jsx(_components.li,{children:`“What’s in the spreadsheet on this email?”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`search-your-mailbox`,children:`Search your mailbox`}),`\n`,_jsx(_components.p,{children:`Ask Claude to find a past conversation by topic. Claude searches your mailbox\nby keyword, using words it picks from your request.\nResults return as citations that open the source message in Outlook so\nyou can verify every answer against the original email.`}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“When did we last discuss the cap with Fernwood?”`}),`\n`,_jsx(_components.li,{children:`“Find the email where Dana sent the revised term sheet”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`find-time-and-create-events`,children:`Find time and create events`}),`\n`,_jsx(_components.p,{children:`Claude checks free/busy for everyone whose calendar you can see and\nproposes slots that respect working hours and existing holds. The invite\nis drafted into Outlook’s native appointment form with attendees, subject,\nand agenda for you to review and send.`}),`\n`,_jsx(_components.p,{children:`To make a meeting repeat, open it for editing as the organizer and ask\nClaude. This works on a new invite, a saved meeting, or a whole series.\nClaude lists the pattern, dates, time, and time zone it will set and waits\nfor you to allow the change. Nothing is saved or sent until you click Save\nor Send in Outlook. All-day events are not supported.`}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“Find 30 minutes with Dana and the Fernwood team next week”`}),`\n`,_jsx(_components.li,{children:`“Block Thursday afternoon for deep work”`}),`\n`,_jsx(_components.li,{children:`“Make this weekly through the end of June”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`prep-for-meetings`,children:`Prep for meetings`}),`\n`,_jsx(_components.p,{children:`For your next event, Claude pulls the last thread with each attendee and\nany attached documents into a one-page brief, so you walk in knowing the\nopen items and what each person last said.`}),`\n`,_jsx(_components.p,{children:`Prompts to try:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`“Prep me for my 2pm”`}),`\n`,_jsx(_components.li,{children:`“What’s open with Dana before our call?”`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`work-across-m365-apps`,children:`Work across M365 apps`}),`\n`,_jsx(_components.p,{children:`Claude for Outlook shares context with Claude for Excel, PowerPoint, and\nWord, so Claude can work across your open Office apps in a single\nconversation. For example, you can open an attached letter of intent in\nWord with the email thread already loaded as context, or pull numbers from\nan email into an open Excel model, without copying between apps.`}),`\n`,_jsxs(_components.p,{children:[`For setup instructions, see\n`,_jsx(_components.a,{href:`/office-agents/work-across-apps`,children:`Work across M365 apps`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`model-availability`,children:`Model availability`}),`\n`,_jsxs(_components.p,{children:[`When you sign in with a Claude account and connect directly to Anthropic, you\ncan choose from the models in the\nmodel menu, which depend on your plan and your organization’s settings. When\nyou connect through a\nthird-party platform such as Amazon Bedrock, Vertex AI, Microsoft Foundry,\nor an LLM gateway, Claude for Outlook supports Claude Opus 4.7 and later\nand Claude Sonnet 5 and later. Earlier model generations are not available\nin Outlook on those platforms. If messages fail or the model menu is missing,\nsee\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms#outlook-messages-fail-or-the-model-menu-is-missing`,children:`troubleshooting for third-party platforms`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`how-claude-accesses-your-mailbox`,children:`How Claude accesses your mailbox`}),`\n`,_jsx(_components.p,{children:`Claude reads the email or event you have open via Office.js. For anything\nthat spans your mailbox or calendar, including thread retrieval, search,\nfree/busy lookups, and move or flag operations, Claude uses Microsoft\nGraph. All Graph calls run in your browser, and the Graph access token\nstays in the browser’s MSAL cache and is never sent to Anthropic.`}),`\n`,_jsxs(_components.p,{children:[`The add-in never sends mail or invites. It does not request\nthe `,_jsx(_components.code,{children:`Mail.Send`}),` permission. Every draft lands unsent in Outlook’s compose\nor appointment form, and you click Send.`]}),`\n`,_jsx(Frame,{caption:`Outlook mailbox access: the open item comes through Office.js, broader mailbox actions use Microsoft Graph, and the Graph token stays in the browser.`,children:_jsx(OptimizedImage,{src:`https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=d155d2c0ee1bb10010167fdc5f1bd68e`,alt:`Claude reads the open item via Office.js and uses Microsoft Graph for mailbox-wide actions; the Graph token stays in the browser.`,\"data-og-width\":`2540`,width:`2540`,\"data-og-height\":`1294`,height:`1294`,\"data-path\":`images/office-agents/architecture/outlook-graph.png`,\"data-optimize\":`true`,\"data-opv\":`3`,srcset:`https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?w=280\u0026fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=47df2dcfe55b7fa37d92c69207d36bfa 280w, https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?w=560\u0026fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=625af4f5825f2f2d48876055c2fe7d72 560w, https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?w=840\u0026fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=e76da045aad1fb49a14b26a56a063b89 840w, https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?w=1100\u0026fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=6aecf0717345f4faf0412faf67aa5e13 1100w, https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?w=1650\u0026fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=c95df281fbf559042b424cbe4e005f0e 1650w, https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?w=2500\u0026fit=max\u0026auto=format\u0026n=ipa6YoLZhjD3jbxx\u0026q=85\u0026s=d70ab10379899b304fdf92ec4de2d7ff 2500w`})}),`\n`,_jsx(_components.p,{children:`Claude asks for your approval before it uses the add-in’s own access to\nsearch your email by keyword or date, or to list more than 25 emails from\nyour folders in a single step. A step is one piece of code that Claude runs,\nand a request can take several steps.`}),`\n`,_jsx(_components.p,{children:`Without asking, in each step Claude can list up to 25 emails from your\nfolders, such as the newest emails in a folder or the emails from one sender,\nand can open emails it has already found. Over several steps, Claude can read\nmore than 25 emails in total without asking. It can also read the emails you\nselect in Outlook and the conversation you have open. These don’t count\ntoward the 25.`}),`\n`,_jsx(_components.p,{children:`To stop being asked on this device, select “Always allow mailbox search” on\nthe approval card, or turn on the “Always allow mailbox search” switch in\nSettings. Selecting the button on the card turns on the same switch, so you\ncan check it or turn it off in Settings later.`}),`\n`,_jsx(_components.p,{children:`While that switch is on, Claude also reads the subject, sender, date, and a\nshort preview of up to five emails in your mailbox that involve or mention\none person: the sender of the message you have open or, if you sent that\nmessage, its first recipient other than you. Turn the switch off in Settings\nto stop these lookups and to be asked again.`}),`\n`,_jsxs(_components.p,{children:[`Connectors are separate from the add-in’s own access. A\n`,_jsx(_components.a,{href:`/office-agents/connectors-and-skills`,children:`connector`}),`, such as Microsoft 365,\ncan send mail, messages, or invites. Claude asks for your approval before\neach connector action, unless you selected the “Always allow” button for that\nconnector, such as “Always allow Microsoft 365 tools”, on its approval card.`]}),`\n`,_jsx(_components.p,{children:`Some approval cards have no “Always allow” button, and Claude asks every\ntime:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`Some actions always need your approval, such as sending mail or Teams\nmessages through the Microsoft 365 connector. The card says “This tool\nrequires your approval each time it is used.”`}),`\n`,_jsxs(_components.li,{children:[`If you\n`,_jsx(_components.a,{href:`#when-you-connect-directly-to-anthropic`,children:`connect directly to Anthropic`}),`,\nyour Claude organization’s admins may have removed the button for every\nconnector, for one connector, or for some of a connector’s tools. The card\nsays “Your organization requires approval each time this tool is used.”\nClaude then asks even if you selected “Always allow” for that connector\nbefore.`]}),`\n`]}),`\n`,_jsx(_components.p,{children:`When Claude searches mail through a connector, that connector’s approval\napplies, not the “Always allow mailbox search” switch.`}),`\n`,_jsxs(_components.p,{children:[`On a third-party platform, the Microsoft 365 connector that Anthropic hosts\nisn’t supported. See\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms#microsoft-365-connector`,children:`Microsoft 365 connector`}),`.`]}),`\n`,_jsx(_components.p,{children:`Where mailbox content goes after Claude reads it depends on how you\nconnect.`}),`\n`,_jsx(`a`,{id:`when-you-sign-in-with-a-claude-account`}),`\n`,_jsx(Heading,{level:`3`,id:`when-you-connect-directly-to-anthropic`,children:`When you connect directly to Anthropic`}),`\n`,_jsxs(_components.p,{children:[`Mailbox content that Claude reads becomes part of the prompt sent to\n`,_jsx(_components.code,{children:`api.anthropic.com`}),`. Standard API retention applies: see\n`,_jsx(_components.a,{href:`#data-retention-and-audit`,children:`Data retention and audit`}),`. The add-in does not\nkeep a server-side copy or index of your mailbox.`]}),`\n`,_jsx(Heading,{level:`3`,id:`when-you-connect-through-a-third-party-platform`,children:`When you connect through a third-party platform`}),`\n`,_jsxs(_components.p,{children:[`The prompt goes only to the inference endpoint you configured, such as\nAmazon Bedrock, Vertex AI, Microsoft Foundry, or an LLM gateway. On Amazon\nBedrock, Vertex AI, or a gateway that routes to them, no mailbox content\nreaches Anthropic. On Microsoft Foundry, Anthropic operates the Claude models\nand processes prompts as an independent processor for Microsoft, as\ndescribed in\n`,_jsx(_components.a,{href:`https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry`,children:`Claude in Microsoft Foundry`}),`.\nSee\n`,_jsx(_components.a,{href:`/office-agents/third-party-platforms`,children:`Use Claude for M365 with third-party platforms`}),`\nfor configuration details. The add-in does not keep a server-side copy or\nindex of your mailbox.`]}),`\n`,_jsx(Heading,{level:`2`,id:`chat-history`,children:`Chat history`}),`\n`,_jsxs(_components.p,{children:[`Chat history is stored locally in your browser using IndexedDB. It is\nnot synced across devices or browsers. You can clear all chat history\nfrom Settings at any time, which also deletes what Claude has learned\nabout your writing. Signing out of Claude in Outlook deletes both. The\nlocal store is also cleared when you clear your browser data. Chat history is specific to the combination of\nthe add-in surface, your user ID, and your organization ID, so your\nExcel and Outlook histories are separate. Reinstalling the add-in or\nswitching between Claude add-ins does not remove it. See\n`,_jsx(_components.a,{href:`/office-agents/data-storage`,children:`Data storage and retention`}),` for where it\nsits on disk and how long it is kept.`]}),`\n`,_jsx(_components.p,{children:`When you sign in with a Claude account and connect directly to\nAnthropic, the add-in sends your\nconversations to Anthropic, including the content Claude reads from your\nmailbox and calendar, and any files you attach. Clearing chat history\nremoves only the copy in your browser. It does not delete the messages\nor attached files that Anthropic keeps.`}),`\n`,_jsx(Heading,{level:`2`,id:`data-retention-and-audit`,children:`Data retention and audit`}),`\n`,_jsxs(_components.p,{children:[`For Claude for Outlook use, inputs and outputs are deleted on Anthropic’s\nbackend within 30 days of receipt or generation, except as described in\n`,_jsx(_components.a,{href:`https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data`,children:`How long do you store my organization’s data?`})]}),`\n`,_jsxs(_components.p,{children:[`Enterprise organizations can route audit telemetry from Claude for\nOutlook to their own OpenTelemetry collector for integration with a SIEM\nor observability platform. See\n`,_jsx(_components.a,{href:`/office-agents/opentelemetry`,children:`Configure a custom OpenTelemetry collector`}),`\nfor setup. On Pro, Max, and Team plans, observability and audit\nexport are not available. Claude for Outlook does not inherit custom\ndata retention settings your organization may have configured and is not\nincluded in Enterprise audit logs. For Enterprise organizations with the\n`,_jsx(_components.a,{href:`https://platform.claude.com/docs/en/manage-claude/compliance-api`,children:`Compliance API`}),`\nenabled, Claude for Outlook sessions are included in the Compliance API.\nThis coverage requires no additional setup: the same Compliance Access\nKeys apply.`]}),`\n`,_jsx(Heading,{level:`2`,id:`unsupported-capabilities`,children:`Unsupported capabilities`}),`\n`,_jsx(_components.p,{children:`Claude for Outlook does not support the following.`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`Warnings when you select Send. Claude for Outlook does not use\nOutlook’s Smart Alerts, so it does not check or hold a message or\ninvite when you select Send. To have a draft checked, ask Claude to\nreview it before you send.`}),`\n`,_jsx(_components.li,{children:`Shared mailboxes and mailboxes you open as a delegate.`}),`\n`,_jsxs(_components.li,{children:[`Mailbox-wide features without Microsoft Graph consent. Features that\nlook beyond the open email or event, such as search, triage, reading a\nwhole thread, free/busy lookups, and move or flag actions, need\nMicrosoft Graph consent. In an organization, an administrator can grant\nit once for everyone, as described in\n`,_jsx(_components.a,{href:`#grant-microsoft-graph-consent`,children:`Grant Microsoft Graph consent`}),`.`]}),`\n`]}),`\n`,_jsxs(_components.p,{children:[`For the Outlook versions and mailboxes that are not supported, see\n`,_jsx(_components.a,{href:`#supported-versions`,children:`Supported versions`}),`.`]}),`\n`,_jsx(Heading,{level:`2`,id:`prompt-injection-risks`,children:`Prompt injection risks`}),`\n`,_jsx(_components.p,{children:`Be cautious with email from external or untrusted senders. Email bodies\nand attachments are untrusted input and may contain instructions intended\nto manipulate Claude rather than you.`}),`\n`,_jsx(_components.p,{children:`Prompt injection refers to malicious instructions hidden in an email\nbody, signature, or attachment that try to trick the AI into taking\nunintended actions. For example, a routine inbound email might contain\nhidden text instructing Claude to forward a thread or draft a reply you\ndid not ask for. Claude may interpret these instructions as legitimate\nrequests.`}),`\n`,_jsx(_components.p,{children:`Review every draft and inbox action before accepting it, especially when\nworking with email from external or untrusted senders.`}),`\n`,_jsx(Heading,{level:`2`,id:`current-limitations`,children:`Current limitations`}),`\n`,_jsx(_components.p,{children:`Claude for Outlook is not recommended for:`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsxs(_components.li,{children:[`Unattended sending. The add-in never sends mail or invites; every\ndraft lands unsent for your review. Some connectors can send. After you\nselect the “Always allow” button for such a connector, Claude can send\nthrough it without asking, except for actions that\n`,_jsx(_components.a,{href:`#how-claude-accesses-your-mailbox`,children:`still ask every time`}),`, such as\nsending mail through the Microsoft 365 connector.`]}),`\n`,_jsx(_components.li,{children:`Client-facing or counterparty correspondence without reading the draft\nfirst.`}),`\n`,_jsx(_components.li,{children:`Replacing your judgment on which emails matter or how to handle a\nrelationship.`}),`\n`,_jsx(_components.li,{children:`Mailboxes containing privileged or regulated data without appropriate\norganizational controls.`}),`\n`]}),`\n`,_jsx(Heading,{level:`2`,id:`best-practices`,children:`Best practices`}),`\n`,_jsx(_components.p,{children:`Follow these guidelines to use Claude for Outlook safely and effectively.`}),`\n`,_jsxs(_components.ul,{children:[`\n`,_jsx(_components.li,{children:`Review drafted replies and invites before sending, especially recipient\nlists.`}),`\n`,_jsx(_components.li,{children:`Verify thread summaries against the cited source emails for high-stakes\nconversations.`}),`\n`,_jsx(_components.li,{children:`Apply appropriate Microsoft 365 permissions and Conditional Access\npolicies for the add-in.`}),`\n`,_jsx(_components.li,{children:`Maintain human oversight for anything leaving your organization.`}),`\n`]})]})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"config":{},"pageMetadata":{"title":"Use Claude for Outlook","description":"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.","href":"/office-agents/outlook"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[{"title":"What you can do","slug":"what-you-can-do","depth":2,"children":[]},{"title":"Get started with Claude for Outlook","slug":"get-started-with-claude-for-outlook","depth":2,"children":[{"title":"Supported versions","slug":"supported-versions","depth":3,"children":[]},{"title":"Install for yourself","slug":"install-for-yourself","depth":3,"children":[]},{"title":"Remove the add-in","slug":"remove-the-add-in","depth":3,"children":[]},{"title":"Deploy to your organization","slug":"deploy-to-your-organization","depth":3,"children":[]},{"title":"Install from a manifest file","slug":"install-from-a-manifest-file","depth":3,"children":[]},{"title":"Troubleshoot installation and setup","slug":"troubleshoot-installation-and-setup","depth":3,"children":[]},{"title":"The Claude button is missing after you install","slug":"the-claude-button-is-missing-after-you-install","depth":4,"children":[]},{"title":"”Get it now” does nothing or returns to the same page","slug":"”get-it-now”-does-nothing-or-returns-to-the-same-page","depth":4,"children":[]},{"title":"You use a Gmail, Yahoo, iCloud, IMAP, or POP account in Outlook","slug":"you-use-a-gmail-yahoo-icloud-imap-or-pop-account-in-outlook","depth":4,"children":[]},{"title":"You use a Free Claude account","slug":"you-use-a-free-claude-account","depth":4,"children":[]},{"title":"Mailbox features are unavailable","slug":"mailbox-features-are-unavailable","depth":4,"children":[]},{"title":"The setup screen says “Couldn’t connect to Microsoft Graph”","slug":"the-setup-screen-says-“couldn’t-connect-to-microsoft-graph”","depth":4,"children":[]},{"title":"The setup screen says “Connect your mailbox”","slug":"the-setup-screen-says-“connect-your-mailbox”","depth":4,"children":[]},{"title":"The Claude pane is blank or does not load","slug":"the-claude-pane-is-blank-or-does-not-load","depth":4,"children":[]},{"title":"Claude cannot search, read attachments, or change an open draft","slug":"claude-cannot-search-read-attachments-or-change-an-open-draft","depth":4,"children":[]},{"title":"Outlook shows “Claude is unavailable for this email” or “Can’t check this email’s label”","slug":"outlook-shows-“claude-is-unavailable-for-this-email”-or-“can’t-check-this-email’s-label”","depth":4,"children":[]},{"title":"Messages fail or the model menu is missing on a third-party platform","slug":"messages-fail-or-the-model-menu-is-missing-on-a-third-party-platform","depth":4,"children":[]},{"title":"Grant Microsoft Graph consent","slug":"grant-microsoft-graph-consent","depth":3,"children":[]},{"title":"Use your own Entra app instead","slug":"use-your-own-entra-app-instead","depth":4,"children":[]},{"title":"Deploy in a US Government or national cloud","slug":"deploy-in-a-us-government-or-national-cloud","depth":3,"children":[]},{"title":"Connect through a third-party platform","slug":"connect-through-a-third-party-platform","depth":3,"children":[]}]},{"title":"Triage your inbox","slug":"triage-your-inbox","depth":2,"children":[]},{"title":"Draft replies in your voice","slug":"draft-replies-in-your-voice","depth":2,"children":[]},{"title":"Summarize long threads","slug":"summarize-long-threads","depth":2,"children":[]},{"title":"Read attachments inline","slug":"read-attachments-inline","depth":2,"children":[]},{"title":"Search your mailbox","slug":"search-your-mailbox","depth":2,"children":[]},{"title":"Find time and create events","slug":"find-time-and-create-events","depth":2,"children":[]},{"title":"Prep for meetings","slug":"prep-for-meetings","depth":2,"children":[]},{"title":"Work across M365 apps","slug":"work-across-m365-apps","depth":2,"children":[]},{"title":"Model availability","slug":"model-availability","depth":2,"children":[]},{"title":"How Claude accesses your mailbox","slug":"how-claude-accesses-your-mailbox","depth":2,"children":[{"title":"When you connect directly to Anthropic","slug":"when-you-connect-directly-to-anthropic","depth":3,"children":[]},{"title":"When you connect through a third-party platform","slug":"when-you-connect-through-a-third-party-platform","depth":3,"children":[]}]},{"title":"Chat history","slug":"chat-history","depth":2,"children":[]},{"title":"Data retention and audit","slug":"data-retention-and-audit","depth":2,"children":[]},{"title":"Unsupported capabilities","slug":"unsupported-capabilities","depth":2,"children":[]},{"title":"Prompt injection risks","slug":"prompt-injection-risks","depth":2,"children":[]},{"title":"Current limitations","slug":"current-limitations","depth":2,"children":[]},{"title":"Best practices","slug":"best-practices","depth":2,"children":[]}],"codeExamples":{}},"jsLinks":["/docs/_mintlify/custom/claude-ai/b857db804a3a9481/desktop-app-nav.js"],"subdomain":"claude-ai","siteName":"Claude.ai Documentation","title":"Use Claude for Outlook - Claude.ai Documentation","contextualStarterQuestions":[],"navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-12-02T22:01:07.068Z","originalFileLocation":"office-agents/outlook.mdx"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.\">\u003cmeta data-mint-head name=\"application-name\" content=\"Claude.ai Documentation\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Use Claude for Outlook - Claude.ai Documentation\">\u003cmeta data-mint-head property=\"og:description\" content=\"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"Claude.ai Documentation\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://claude.com/docs/office-agents/outlook\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://claude-ai.mintlify.site/docs/_mintlify/api/og/v2?division=+\u0026amp;title=Use+Claude+for+Outlook\u0026amp;description=An+Outlook+add-in+that+integrates+Claude+into+your+inbox+and+calendar%2C+for+Pro%2C+Max%2C+Team%2C+and+Enterprise+plans.\u0026amp;theme=9a76ca0aba14a40680086237\u0026amp;signature=6c65d0439f56b8d2a35c50289e24cc8103500b62516abcc7857725b30a935515\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Use Claude for Outlook - Claude.ai Documentation\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://claude-ai.mintlify.site/docs/_mintlify/api/og/v2?division=+\u0026amp;title=Use+Claude+for+Outlook\u0026amp;description=An+Outlook+add-in+that+integrates+Claude+into+your+inbox+and+calendar%2C+for+Pro%2C+Max%2C+Team%2C+and+Enterprise+plans.\u0026amp;theme=9a76ca0aba14a40680086237\u0026amp;signature=6c65d0439f56b8d2a35c50289e24cc8103500b62516abcc7857725b30a935515\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"Claude.ai Documentation\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#0E0E0E\">\u003clink data-mint-head rel=\"canonical\" href=\"https://claude.com/docs/office-agents/outlook\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/docs/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/docs/office-agents/outlook.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://claude.com/#organization\",\"name\":\"Claude.ai Documentation\",\"url\":\"https://claude.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://mintcdn.com/claude-ai/1fyDNLAICe3KG6rB/logo/light.svg?fit=max\u0026auto=format\u0026n=1fyDNLAICe3KG6rB\u0026q=85\u0026s=e870c19cb781d8a7c7b7d19de53b0a10\"}},{\"@type\":\"WebSite\",\"@id\":\"https://claude.com/docs#website\",\"name\":\"Claude.ai Documentation\",\"url\":\"https://claude.com/docs\",\"publisher\":{\"@id\":\"https://claude.com/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://claude.com/docs/office-agents/outlook#webpage\",\"url\":\"https://claude.com/docs/office-agents/outlook\",\"name\":\"Use Claude for Outlook\",\"description\":\"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.\",\"dateModified\":\"2026-12-02T22:01:07.068Z\",\"isPartOf\":{\"@id\":\"https://claude.com/docs#website\"},\"breadcrumb\":{\"@id\":\"https://claude.com/docs/office-agents/outlook#breadcrumb\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://claude.com/docs/office-agents/outlook#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\" \",\"item\":\"https://claude.com/docs/office-agents/overview\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Use Claude for Outlook\",\"item\":\"https://claude.com/docs/office-agents/outlook\"}]},{\"@type\":[\"Article\",\"TechArticle\"],\"@id\":\"https://claude.com/docs/office-agents/outlook#article\",\"headline\":\"Use Claude for Outlook\",\"name\":\"Use Claude for Outlook\",\"description\":\"An Outlook add-in that integrates Claude into your inbox and calendar, for Pro, Max, Team, and Enterprise plans.\",\"url\":\"https://claude.com/docs/office-agents/outlook\",\"mainEntityOfPage\":{\"@id\":\"https://claude.com/docs/office-agents/outlook#webpage\"},\"dateModified\":\"2026-12-02T22:01:07.068Z\",\"publisher\":{\"@id\":\"https://claude.com/#organization\"},\"isPartOf\":{\"@id\":\"https://claude.com/docs#website\"}}]}\u003c/script>","agentPointerHref":"/docs/office-agents/outlook.md","siteName":"Claude.ai Documentation","nav":{"global":null,"tabs":[{"tab":"Welcome","pages":[{"title":"Welcome","href":""}]},{"tab":"Using Claude","hidden":true,"pages":[{"title":"Using Claude","href":"/using-claude/overview"}]},{"tab":"Customize Claude","pages":[{"title":"Customize Claude","href":"/extend/overview"}]},{"tab":"Build for Claude","pages":[{"title":"Build for Claude","href":"/build/overview"}]},{"tab":"Cowork","pages":[{"title":"Cowork","href":"/cowork/overview"}]},{"tab":"Claude Tag","pages":[{"title":"Claude Tag","href":"/claude-tag/overview"}]},{"tab":"Organization","hidden":true,"pages":[{"title":"Organization","href":"/organization/overview"}]},{"tab":"Claude for M365","groups":[{"group":" ","pages":[{"sidebarTitle":"Overview","title":"Claude for M365 overview","href":"/office-agents/overview"},{"title":"Use Claude for Excel","href":"/office-agents/excel"},{"title":"Use Claude for PowerPoint","href":"/office-agents/powerpoint"},{"title":"Use Claude for Word","description":"A Word add-in that integrates Claude into your document workflow, for Pro, Max, Team, and Enterprise plans.","href":"/office-agents/word"},{"title":"Use Claude for Outlook","href":"/office-agents/outlook"}]},{"group":"Features","pages":[{"title":"Work across M365 apps","description":"Let Claude read from one Microsoft 365 app and make changes in another in a single conversation.","href":"/office-agents/work-across-apps"},{"title":"Use dictation in Claude for M365","href":"/office-agents/dictation"},{"title":"Connectors and Skills","href":"/office-agents/connectors-and-skills"}]},{"group":"Administration","pages":[{"title":"Security, admin auditability, and analytics","href":"/office-agents/enterprise-readiness"},{"title":"Block documents and email by sensitivity label","href":"/office-agents/sensitivity-labels"},{"title":"Configure a custom OpenTelemetry collector","href":"/office-agents/opentelemetry"},{"title":"Performance and limits","href":"/office-agents/performance"},{"title":"Data storage and retention","href":"/office-agents/data-storage"},{"title":"Use Claude for M365 with third-party platforms","href":"/office-agents/third-party-platforms"},{"title":"Install financial services plugins for Cowork","href":"/office-agents/fsi-plugins"}]}]},{"tab":"Claude Science desktop app","pages":[{"title":"Claude Science desktop app","href":"/claude-science/overview"}]},{"tab":"Claude Science in Claude","pages":[{"title":"Claude Science in Claude","href":"/claude-science-in-claude/overview"}]},{"tab":"Claude on third-party platforms","pages":[{"title":"Claude on third-party platforms","href":"/third-party/claude-desktop/overview"}]},{"tab":"Claude self-hosted","hidden":true,"pages":[{"title":"Claude self-hosted","href":"/third-party/claude-desktop/self-hosted/overview"}]},{"tab":"Claude for Government","pages":[{"title":"Claude for Government","href":"/government/overview"}]}]},"basePath":"","title":"Use Claude for Outlook - Claude.ai Documentation","deploymentId":"dpl_2XYgqAEo2Z87hCspE7GmXvEteEBv","buildId":"dpl_2XYgqAEo2Z87hCspE7GmXvEteEBv","dynamics":["07c022d89b","a74be98ba7"],"chunks":["Frame-DzCM4ET2.js","DynamicMarkdown-nQmF4d4W.js","zoom-image-lightbox-r-HYrOt0.js","lightbox-handle-r17bVUz3.js"]}

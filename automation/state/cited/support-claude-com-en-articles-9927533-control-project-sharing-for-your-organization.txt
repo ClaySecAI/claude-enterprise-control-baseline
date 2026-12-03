@@ -1,7 +1,7 @@
 Control project sharing for your organization | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -98,4 +98,4 @@ What are projects?
 Manage project visibility and sharing
 Provision and manage skills for your organization
 Manage plugins for your organization
-Artifacts admin guide for Team and Enterprise plans
+Turn on the new version of projects for your Team or Enterprise organization

@@ -1,7 +1,7 @@
 Configuring session security settings | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -61,8 +61,8 @@ Disappointed Reaction
 Neutral Reaction
 Smiley Reaction
 Related Articles
-Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning
 Set up single sign-on (SSO)
-Set up JIT or SCIM provisioning
 Claude Code on Console to Enterprise migration
 Cyber Verification Program Security Requirements
+Get started with centralized management
+Move from Claude Enterprise to Claude Desktop on a cloud provider
