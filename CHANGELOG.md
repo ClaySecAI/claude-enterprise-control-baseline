@@ -2,6 +2,22 @@
 
 Content changes to the baseline itself. Not to be confused with `automation/last-diff.md`, which is a raw diff of an upstream Anthropic source and gets cleared every run — entries land here only once a diff has actually been reviewed and turned into a doc change.
 
+## 2026-12-07 — Inference hooks file checks, mobile app access control, and Microsoft 365 DLP
+
+Three changes detected from Anthropic's December 2026 releases.
+
+### 1.17 Inference hooks file checks (feature update)
+
+As of 2026-12-04 (platform release notes), inference hooks now support file checks in beta for Claude Enterprise organizations. The AI security server can allow or deny file uploads before Claude stores them, in addition to the existing prompt inspection. Updated the row to reflect this capability and bumped the `Drafted` date to reflect the substance change.
+
+### 1.22 Mobile app access control (new control)
+
+Anthropic added the ability for Organization owners on Team and Enterprise plans to restrict or block access to their organization from Claude mobile apps (released 2026-12-02 in Claude Apps release notes). Added as L1 control since it is an access control toggle. Owner is `Anthropic`, mapped to AC-3 and CM-7 (access control and least privilege).
+
+### 2.17 Sensitivity label blocking on Microsoft 365 (new control)
+
+Anthropic announced general availability of sensitivity label blocking on 2026-12-02 for the Microsoft 365 connector and Claude add-ins for Word, Excel, PowerPoint, and Outlook. Claude will not read or process content marked with Microsoft Purview sensitivity labels your organization has blocked. Added as a new control in the web section under connector management. This feature requires coordination with your Microsoft Purview compliance setup. Owner is `Anthropic + IdP`, mapped to AC-3, AC-4, and SI-12 (access control and data protection).
+
 ## [Unreleased]
 
 Nothing yet. See `automation/README.md` for how upstream changes get surfaced.
