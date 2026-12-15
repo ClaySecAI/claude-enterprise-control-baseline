@@ -2,6 +2,30 @@
 
 Content changes to the baseline itself. Not to be confused with `automation/last-diff.md`, which is a raw diff of an upstream Anthropic source and gets cleared every run — entries land here only once a diff has actually been reviewed and turned into a doc change.
 
+## 2026-12-15 — December 2026 Anthropic updates: connectors API, project tags, security posture, device flow OIDC
+
+Six new control rows and three updates to existing rows, from platform and Claude Code release notes dated December 8-14, 2026.
+
+### New control rows (coverage gaps)
+
+- **1.22 Admin API for project tags** — New Admin API capability for tagging and tracking Claude Enterprise organization's usage and cost by project. Classified as L2 governance/tracking control. Reference: [Classify Claude Enterprise usage and cost with project tags](https://platform.claude.com/docs/en/manage-claude/admin-api#classify-claude-enterprise-usage-and-cost-with-project-tags)
+
+- **1.23 IP allowlist via Admin API** — New Admin API capability (beta, Dec 9, 2026) to manage inbound IP allowlist for Claude Console or Enterprise organization. Different from 1.7 (outbound tenant restrictions). Reference: [Manage the IP allowlist with the Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api#manage-the-ip-allowlist-with-the-admin-api)
+
+- **1.24 Centralized Management** — Parent organizations can now create Admin API keys at `admin.claude.com` that work across all linked child organizations, out of beta as of Dec 8, 2026. Reference: [Centralized Management](https://platform.claude.com/docs/en/api/beta/organization)
+
+- **2.17 Connectors API for admin management** — New Admin API endpoint set (beta, Dec 9, 2026) for inventory, versioning, and control of connector deployments. Requires Compliance Access Key with `read:compliance_org_data` scope. Reference: [Read connectors and connector requests](https://platform.claude.com/docs/en/manage-claude/admin-api#read-connectors-and-connector-requests)
+
+- **5.8 Compliance API security posture** — New Admin API endpoint set (beta, Dec 9, 2026) for reviewing Claude Enterprise organization's security posture through detected risks and configuration states. Reference: [Security posture in the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture)
+
+- **4.45 Device flow OIDC authentication** — New managed settings keys `inferenceIdpOidc` and `ANTHROPIC_BASE_URL` for Claude Code device flow sign-in through identity provider, available from Claude Code v2.1.347+. Alternative to static API key auth. Reference: [IAM and enterprise auth](https://code.claude.com/docs/en/iam)
+
+### Updates to existing control rows
+
+- **1.9 Compliance Access Key scoping** — `read:compliance_org_data` scope can now read connectors and connector requests via the Connectors API (beta, Dec 9, 2026). Also noted: Console admin keys restricted as of Dec 9, 2026 to view/test telemetry destinations only; use Console, CLI, or service accounts to manage telemetry. Drafted bumped to 2026-12-15.
+
+- **5.1 Compliance API Activity Feed** — Activity Feed now captures Microsoft Purview sensitivity labels (MIP labels) for files members upload to chats or projects (beta for Enterprise, Dec 9, 2026). Added CSF 2.0 citation DE.AE-03. Drafted bumped to 2026-12-15.
+
 ## [Unreleased]
 
 Nothing yet. See `automation/README.md` for how upstream changes get surfaced.
