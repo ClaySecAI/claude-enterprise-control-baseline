@@ -1,7 +1,7 @@
 Access audit logs | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -18,14 +18,16 @@ Amazon Bedrock
 Audit logs are available for Enterprise organizations only.
 Organization Owners and Primary Owners can export data within
 Organization settings > Data and Privacy
-and clicking the "Export logs" button. Upon triggering this export, all audit logs for the organization within the past 180 days will be aggregated. The Owner who requested the export will receive an email containing a download link, which is active for 24 hours. Note that there may be a delay between triggering the export and receiving the email as logs are aggregated.
+and clicking the "Export logs" button. Upon triggering this export, all audit logs for the organization within the date range you select will be aggregated. You can select 30, 90, or 180 days, or custom dates within the past 180 days. 30 days is selected by default. The Owner who requested the export will receive an email containing a download link, which is active for 24 hours. Note that there may be a delay between triggering the export and receiving the email as logs are aggregated.
+If your organization runs Claude Desktop on a third-party provider (3P) and manages it from the Enterprise Admin Console, it doesn't have the Data and Privacy page. Instead, open Organization settings, go to the Telemetry & updates page under Desktop 3P, and click the "Export logs" button under Compliance. In that case, the file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The Compliance API's Activity Feed records these changes, starting when the Primary Owner turns on the Compliance API switch.
 Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via
 data exports
 .
 Note:
-You can’t export data using the "Export logs" button if your organization uses customer-managed encryption keys on an Enterprise plan. Audit log events are available in the Compliance API. For more information, refer to
+If your organization uses customer-managed encryption keys, you can use the "Export logs" button, and the export file is encrypted with your key. Export isn't available yet for some encryption key setups. Audit log events are also available in the Compliance API. For more information, refer to
 Access the Compliance API
 .
+Audit log exports don't include the new version of projects (beta) or changes to its setting. They also don't include Claude Duet activity or changes to its setting. The Compliance API activity feed records projects on the new version under the same events as classic projects.
 Log Structure
 Audit logs consist of the following columns:
 Column Name
@@ -109,7 +111,6 @@ Entity Type
 Date added
 user_verified_phone_code
 User verified using the sent phone code.
-phone_number: The phone number used
 channel: SMS or Call
 n/a
 2024-09-04
@@ -134,7 +135,6 @@ n/a
 2024-09-04
 user_sent_phone_code
 User sent a phone code.
-phone_number: The phone number used
 channel: SMS or Call
 n/a
 2024-09-04
@@ -232,11 +232,43 @@ org_sso_add_initiated
 An attempt to add SSO for this organization has been initiated.
 n/a
 2024-09-04
+org_sensitivity_label_unblocked
+A sensitivity label was removed from the organization's blocked labels, including when its tenant was disconnected
+entra_tenant_id: ID of the Microsoft Entra tenant.
+​
+label_id: ID of the sensitivity label.
+n/a
+2026-11-23
+org_sensitivity_label_blocked
+A sensitivity label was added to the organization's blocked labels
+entra_tenant_id: ID of the Microsoft Entra tenant.
+​
+label_id: ID of the sensitivity label.
+​
+signer_oid_hash: hash that identifies the Microsoft account that signed in.
+​
+role_template_id: ID of that account's Microsoft Entra role.
+n/a
+2026-11-23
 org_jit_toggled
 JIT for the organization has been toggled.
 jit_provisioning_enabled: Whether this feature is enabled.
 n/a
 2024-09-04
+org_entra_tenant_unlinked
+A Microsoft Entra tenant was disconnected from the organization
+entra_tenant_id: ID of the Microsoft Entra tenant.
+n/a
+2026-11-23
+org_entra_tenant_linked
+A Microsoft Entra tenant was connected to the organization
+entra_tenant_id: ID of the Microsoft Entra tenant.
+​
+signer_oid_hash: hash that identifies the Microsoft account that signed in.
+​
+role_template_id: ID of that account's Microsoft Entra role.
+n/a
+2026-11-23
 org_domain_verified
 Domain capture was verified for this organization.
 domain: Domain that has been verified.
@@ -280,8 +312,8 @@ Disappointed Reaction
 Neutral Reaction
 Smiley Reaction
 Related Articles
-Roles and permissions
-Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning
-What happens to a user's data when they are removed from a Team or Enterprise organization?
-Manage members on Team and Enterprise plans
-Join an organization via invite link
+Microsoft Entra ID SSO/SCIM email mismatch
+Microsoft Entra ID SSO setup
+Set up Claude for Intune
+Set up multiple identity providers and split domains
+Plan identity and sign-in

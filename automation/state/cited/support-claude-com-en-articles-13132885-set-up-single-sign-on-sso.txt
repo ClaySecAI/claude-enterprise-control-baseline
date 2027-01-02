@@ -1,7 +1,7 @@
 Set up single sign-on (SSO) | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -16,6 +16,11 @@ Privacy and legal
 Safeguards
 Amazon Bedrock
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
+If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at
+admin.claude.com
+instead. Learn more about
+getting started with Centralized Management
+.
 This guide covers the steps to configure SSO for Team and Enterprise plans, and Claude Console organizations.
 Step 1: Review prerequisites and important considerations
 Before proceeding with SSO setup, complete the following:
@@ -38,7 +43,7 @@ Integration documentation
 .
 Step 2: Verify your domain(s)
 Domain verification proves that you own your company's domain. Once verified, you can configure SSO for accounts with your company's domain.
-You can verify multiple domains for a single organization, but all domains must be managed through a single IdP. We don't support verifying domains from separate IdPs within the same organization.
+You can verify multiple domains for a single organization, but all domains must be managed through a single IdP, unless your parent organization is enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization.
 Note:
 Verifying your domain by itself will not impact existing users' ability to access our products. End users’ access is only affected once SSO is set up and explicitly enforced.
 Navigate to your
@@ -46,13 +51,13 @@ Organization and access
 settings in Claude (
 claude.ai/admin-settings/organization
 ) or your
-Identity and access
+Security
 settings in Console (
-platform.claude.com/settings/identity
-) – note this page will only appear on Console if you've worked with Sales to enable SSO or completed a merge proposal.
+platform.claude.com/settings/security
+). SSO is only available in Console if you've worked with Sales to enable it or completed a merge proposal.
 In the
 Domains
-section, click “Add or edit domains.”
+section, click "Add or edit domains." In Console, the button is "Add domain," and it opens the domain setup page directly, so skip to step 6.
 Enter the domain(s) you want to verify in the
 Update organization email domains
 modal and click the “+” button:
@@ -106,9 +111,9 @@ Organization and access
 settings in Claude (
 claude.ai/admin-settings/organization
 ) or your
-Identity and access
+Security
 settings in Console (
-platform.claude.com/settings/identity
+platform.claude.com/settings/security
 ).
 In the
 Authentication
@@ -170,7 +175,7 @@ Navigate to your settings:
 For Team and Enterprise plans:
 claude.ai/admin-settings/organization
 For Claude Console:
-platform.claude.com/settings/identity
+platform.claude.com/settings/security
 In the
 Authentication
 section, click “Manage SSO.”
@@ -195,7 +200,21 @@ Require SSO for Claude
 or
 Require SSO for Console
 off at any time. This will make SSO optional for all users.
-To fully disconnect SSO, click “Manage SSO” then “Reset connection.” This will end all users’ sessions and require them to sign back in via email login link.
+Warning:
+Deleting the SSO connection can’t be undone. It signs out everyone with an email address on your verified domains, and they sign back in with an email login link.
+To fully disconnect SSO:
+Turn off
+Require SSO for Claude
+and
+Require SSO for Console
+if they’re on. Otherwise, people can be blocked from signing in until the change takes effect.
+Click “Manage SSO.”
+Under
+Danger zone
+, select “Delete connection.”
+Type
+DELETE CONNECTION
+to confirm.
 Locked out of admin access?
 If none of your Owners or Admins can sign in (for example, after a certificate or client secret expiry, an Identity Provider change, or a group mapping that removed your administrators), contact Support from an Owner’s or Primary Owner’s email address. We’ll verify your ownership of the organization and help you regain access so you can correct the configuration.
 Did this answer your question?
