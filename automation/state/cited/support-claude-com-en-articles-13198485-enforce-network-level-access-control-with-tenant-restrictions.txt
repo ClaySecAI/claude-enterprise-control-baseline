@@ -1,7 +1,7 @@
 Enforce network-level access control with Tenant Restrictions | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -62,13 +62,18 @@ and find
 Organization ID
 .
 Navigate to
-Organization settings > Organization
+Organization settings > Organization and access
 and scroll down to the bottom of the page to locate
 Organization ID
 .
 Members of Console organizations can find this in
 Settings > Organization
 .
+If you use or are setting up Centralized Management, also add your parent organization ID to the header. You can find it under
+Organization settings > Organization and access
+in Claude, or
+Settings > Organization
+in Console.
 2. Configure your network proxy
 Configure your proxy to inject the header for Claude traffic:
 Rule: Claude Tenant Restriction
@@ -109,6 +114,7 @@ value is invalid, a declared continuation slot is missing or extra, or the total
 Supported proxy platforms
 Cato Networks (Tenant Restriction policy)
 Cloudflare Zero Trust / Gateway (HTTP policy, add custom request headers)
+Island (header injection in Island Enterprise Browser, Island Extension, and Secure Web Gateway)
 Netskope (Header Insertion rules)
 Palo Alto Prisma Access (SaaS App Management)
 Zscaler ZIA (Cloud App Control policies)
@@ -138,8 +144,8 @@ Disappointed Reaction
 Neutral Reaction
 Smiley Reaction
 Related Articles
+Access audit logs
+Get started with custom connectors using remote MCP
 Claude Code FAQ
-Set up the Microsoft 365 connector
-Microsoft 365 connector security guide
-Claude Cowork architecture overview
-Set up Claude for Intune
+Move from Claude Enterprise to Claude Desktop on a cloud provider
+Restrict access to Claude Mobile apps

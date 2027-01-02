@@ -1,7 +1,7 @@
 Set up JIT or SCIM provisioning | Claude Help Center
 Skip to main content
 Claude
-Pro and Max plans
+Pro, Max, and Ultra plans
 Team and Enterprise plans
 Identity management (SSO, JIT, SCIM)
 Claude Cowork
@@ -16,7 +16,7 @@ Privacy and legal
 Safeguards
 Amazon Bedrock
 This guide covers how to configure user provisioning and role assignment for your Claude or Claude Console organization.
-JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise and Console organizations only.
+JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise plans and eligible Console organizations only.
 Before you begin:
 This guide assumes you have already completed the steps in
 Set up single sign-on (SSO)
@@ -33,7 +33,7 @@ is the default. Users are added and removed directly in Claude or Console settin
 Just-in-time (JIT):
 Users assigned to your Anthropic IdP app are automatically provisioned when they first log in. This option is available to all plans.
 SCIM directory sync:
-Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and Console organizations with their own parent organization or joined to an Enterprise parent organization. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
+Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and eligible Console organizations. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
 When SCIM directory sync is on, Claude sends each newly provisioned member a welcome email. To turn this off, Owners and Primary Owners can navigate to
 Organization settings > Organization and access > User provisioning
 , find
@@ -54,13 +54,13 @@ Users are manually removed
 Just-in-time (JIT)
 Users assigned to your IdP app are provisioned at login with the User role
 Roles and seat types are manually changed
-Manual removal required. JIT never removes members automatically. If you unassign someone from your IdP app, they can no longer log in, but they stay in your member list and keep their seat until an admin removes them.
+Manual removal required. JIT never removes members automatically. If you unassign someone from your IdP app, they can no longer log in with SSO, but they stay in your member list and keep their seat until an admin removes them.
 JIT + group mappings
 Users in at least one mapped group are provisioned at login with the highest-permissioned role from their group memberships
-Roles and seat types update on next login based on group membership. The Primary Owner’s role isn’t changed.
-Mostly manual. A user who is removed from all of your mapped groups (but still assigned to the app) is removed from the org the next time they log in. This doesn’t apply to the Primary Owner. A user you unassign from the app entirely can no longer log in, but stays in your member list and keeps their seat until an admin removes them.
+Roles and seat types update on next SSO login based on group membership. The Primary Owner’s role isn’t changed.
+Mostly manual. A user who is removed from all of your mapped groups (but still assigned to the app) is removed from the org the next time they log in with SSO. This doesn’t apply to the Primary Owner. A user you unassign from the app entirely can no longer log in with SSO, but stays in your member list and keeps their seat until an admin removes them.
 SCIM directory sync
-Users assigned to your IdP app are automatically provisioned to all organizations joined to your parent org.
+Users assigned to your IdP app are automatically provisioned to all organizations joined to your parent org that are set to SCIM directory sync.
 Roles and seat types are manually changed
 Users removed from your IdP app are automatically removed
 SCIM + group mappings
@@ -68,7 +68,9 @@ Users in at least one mapped group are automatically provisioned, with appropria
 Role and seat types changes automatically propagate based on group membership
 Automatic removal when group access is revoked
 Note:
-To remove a JIT user permanently, remove them in Claude and unassign them in your IdP. A user you remove only in Claude will be re-added the next time they log in with SSO.
+To remove a JIT user permanently, remove them in Claude and unassign them in your IdP. A user you remove only in Claude will be re-added the next time they log in with SSO. A user you unassign only in your IdP can still log in with "Continue with email" unless
+Require SSO
+is turned on.
 Both JIT and SCIM can be combined with
 Enable group mappings
 to control role or seat tier assignment based on IdP group membership. If you select either of these options for your provisioning mode,
@@ -115,13 +117,13 @@ Organization and access
 settings in Claude (
 claude.ai/admin-settings/organization
 ) or your
-Identity and access
+Security
 settings in Console (
-platform.claude.com/settings/identity
-)
+platform.claude.com/settings/security
+).
 In the
 User provisioning
-section, click “Setup SCIM” (or “Manage SCIM”)next to
+section, click “Setup SCIM” (or “Manage SCIM”) next to
 SCIM directory sync
 .
 Follow the WorkOS setup guide to configure SCIM in your Identity Provider. You'll need to copy values from WorkOS into your IdP's Anthropic application.
@@ -156,9 +158,11 @@ Just-in-time (JIT)
 : Allow people with SSO access to join when they first log in. Each new member uses one of your available seats.
 SCIM directory sync
 : Add or remove members automatically as your directory changes. Your org always stays current.
-If you selected “Just-in-time (JIT)” or “SCIM directory sync,” don’t click “Save changes” yet. First, make sure all users are assigned to your Anthropic application in your IdP. Any users who aren’t assigned when you save will be deprovisioned from the organization.
+If you selected “Just-in-time (JIT)” or “SCIM directory sync,” don’t click “Save changes” yet. First, make sure all users are assigned to your Anthropic application in your IdP. With SCIM directory sync, any users who aren’t assigned when you save, or whose email isn't on a verified domain, will be deprovisioned from the organization. With JIT, unassigned users stay in your member list but can't log in with SSO.
 Once you’ve confirmed all users are assigned in your IdP, choose one:
-Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about
+Click "Save changes" to complete the setup and trigger the initial provisioning. If you selected "SCIM directory sync" with
+Enable group mappings
+off, this sync adds every user assigned to your Anthropic application in your IdP to this organization, and to any other organization under the same parent that uses SCIM directory sync with group mappings off, as long as their email is on a verified domain and, if the organization has a seat limit, a seat is available. Later syncs add users the same way. In Claude organizations, each new member also gets the welcome email described in Step 1, unless you turn it off first in each organization the sync affects. Where it's available, the admin console shows a preview of what the sync will change before it applies, including how many users will be added and removed. Review it before you confirm, and cancel if either count is higher than you expect. Learn more about
 how SCIM sync works
 .
 Turn on
@@ -166,14 +170,14 @@ Enable group mappings
 and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
 Use custom roles with SCIM group mappings (Enterprise plans)
 Your IdP groups appear in Claude only after the first SCIM sync runs, so you can’t assign them to custom roles ahead of time. Until a synced group is assigned to a custom role, users in a group mapped to “Custom” have no permissions: features that require permissions are greyed out or hidden, and Claude Code sign-in fails. To avoid this, set up SCIM in two passes:
-Click “Save changes” with
+Click "Save changes" with
 Enable group mappings
-off, and let the initial sync finish.
+off, and let the initial sync finish. This sync adds users as described earlier in Step 3. Where the admin console shows a preview, review it before you confirm.
 Go to
 Organization settings > Roles
-and assign the synced groups to your custom roles. If the groups aren’t listed yet, click “Check for updates” in
+and assign the synced groups to your custom roles. If the groups aren't listed yet, click "Check for updates" in
 Organization settings > Groups
-and sync Groups only.
+. This sync covers members as well as groups. Where the admin console shows a preview, review it before you confirm. The preview shows changes to members but not groups.
 Return to
 User provisioning
 , turn on
@@ -192,9 +196,9 @@ anthropic-console-
 Add users to the groups you created, ensuring at least one user (including yourself) is in a group that will be mapped to an Admin (Console) or Owner (Claude) role.
 Return to your
 Organization and access
-or
-Identity and access
-settings in Claude or Console, and find
+settings in Claude or your
+Security
+settings in Console, and find
 User provisioning
 .
 Toggle
@@ -212,7 +216,7 @@ before they log in, since JIT doesn't sync group memberships from your IdP.
 For all plans except single-seat Enterprise:
 In the
 Assign seat tiers to IdP groups
-section (optional), click "Add" next to each seat type and select the corresponding group from your IdP. Users who aren’t in any seat tier group aren’t removed. Existing users keep their current seat type. New users receive the highest seat type that still has an unassigned purchased seat (for example, Premium while unassigned Premium seats remain, then Standard), and are added with no seat if none is available.
+section (optional), click "Add" next to each seat type and select the corresponding group from your IdP. Users who aren’t in any seat tier group aren’t removed. Existing users keep their current seat type. New users receive the highest seat type that still has an unassigned purchased seat (for example, Premium while unassigned Premium seats remain, then Standard). If no seat is available, new users on self-serve Team plans are added with no seat, and new users on sales-assisted plans and plans purchased through AWS Marketplace aren't added.
 For single-seat Enterprise:
 Seat type mapping does not apply. All provisioned users are automatically assigned an Enterprise seat, provided one is available in your organization.
 Verify all necessary groups are mapped to the appropriate roles and seat types.
@@ -267,16 +271,9 @@ how SCIM sync works
 .
 I lost Admin/Owner access after enabling group mappings
 This happens when the person configuring group mappings isn’t assigned to a group mapped to an Admin or Owner role, causing their permissions to be downgraded to User. Someone who isn’t in any mapped group is removed from the organization instead (with JIT, the next time they log in; with SCIM, at the next sync) and needs to be added again. This doesn’t affect the Primary Owner.
-To fix this, do one of the following:
-Option 1: Have another Admin/Owner reinstate your role
-Contact another Admin or Owner of your organization.
-Ask them to navigate to
-Organization settings > Organization
-(for Claude) or
-Settings > Members
-(for Console).
-Have them change your role back to Admin or Owner.
-Option 2: Fix via your Identity Provider
+While
+Enable group mappings
+is on, no one can manually assign the Admin or Owner role. Those roles come only from your identity provider's groups. To fix this, use your identity provider.
 In your IdP, assign yourself to a group with the correct prefix that maps to an Admin or Owner role.
 For JIT:
 Log out and log back in to regain access.
@@ -289,8 +286,8 @@ Disappointed Reaction
 Neutral Reaction
 Smiley Reaction
 Related Articles
-Switching to a different Identity Provider (IdP)
+Switch to a different Identity Provider (IdP)
 Okta SSO/SCIM email mismatch
 Ping Identity SSO/SCIM email mismatch
-Okta SSO setup
 How SCIM sync works for Enterprise organizations
+Set up multiple identity providers and split domains
